@@ -1,0 +1,22 @@
+|--- razao_inl_SP <= 0.941
+|   |--- voo_sobrep <= 0.504
+|   |   |--- razao_inl_SP <= 0.916
+|   |   |   |--- class: True
+|   |   |--- razao_inl_SP >  0.916
+|   |   |   |--- class: True
+|   |--- voo_sobrep >  0.504
+|   |   |--- razao_inl_SP <= 0.879
+|   |   |   |--- class: True
+|   |   |--- razao_inl_SP >  0.879
+|   |   |   |--- class: True
+|--- razao_inl_SP >  0.941
+|   |--- voo_sobrep <= 0.372
+|   |   |--- razao_inl_SP <= 0.985
+|   |   |   |--- class: True
+|   |   |--- razao_inl_SP >  0.985
+|   |   |   |--- class: True
+|   |--- voo_sobrep >  0.372
+|   |   |--- razao_inl_SP <= 0.972
+|   |   |   |--- class: False
+|   |   |--- razao_inl_SP >  0.972
+|   |   |   |--- class: False

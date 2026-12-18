@@ -58,7 +58,10 @@ def _espectro(g):
     hf = f[(r > 0.25) & (r <= 1)].sum() / tot
     bins = np.linspace(0.02, 1, 25)
     idx = np.digitize(r.ravel(), bins)
-    p = np.array([f.ravel()[idx == k].mean() if np.any(idx == k) else np.nan for k in range(1, len(bins))])
+    soma = np.bincount(idx, weights=f.ravel(), minlength=len(bins) + 1)
+    cnt = np.bincount(idx, minlength=len(bins) + 1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        p = (soma / cnt)[1:len(bins)]
     c = (bins[:-1] + bins[1:]) / 2
     ok = np.isfinite(p) & (p > 0)
     incl = np.polyfit(np.log(c[ok]), np.log(p[ok]), 1)[0]

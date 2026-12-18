@@ -20,8 +20,14 @@ device auto (GPU). Sem variantes CPU.
 
 O pipeline oficial (CODIGOS/visual-odometry) so e importado, nunca editado.
 
+  Lote 2 (--lote 2, 24 execucoes, parametros URBANO): CHAMPAIGN, CHAMPAIGN_ALT3500,
+     CHAMPAIGN_ALT7000 (mach_1.0 -> results/_seletor/{TAG}/) e VARSOB_CHAMPAIGN
+     (sobre CHAMPAIGN_GRANDE/mach_1.0, cronograma CRONOGRAMA_CHAMPAIGN truncado
+     -> CHAMPAIGN_GRANDE/_estudo_seletor/varsob/results/{TAG}/).
+
 Uso:
-    python rodar_rotas_teste.py               # prepara VARSOB, roda 18, resume
+    python rodar_rotas_teste.py               # lote 1: prepara VARSOB, roda 18, resume
+    python rodar_rotas_teste.py --lote 2      # lote 2: 24 execucoes de confirmacao
     python rodar_rotas_teste.py --preparar    # so prepara o VARSOB
     python rodar_rotas_teste.py --resumo      # so refaz o resumo dos CSVs
     python rodar_rotas_teste.py --rota VARSOB_FLORESTA --detector ORB
@@ -66,18 +72,34 @@ CRONOGRAMA = [(1, 30), (4, 10), (8, 6), (2, 15), (9, 4), (6, 8),
 MACH_BASE = 0.5
 
 
+# Lote 2 (rotas de confirmacao): VARSOB_CHAMPAIGN sobre CHAMPAIGN_GRANDE/mach_1.0
+# (114 quadros, ultimo indice 113). O cronograma pedido soma 126 > 113: cada
+# segmento recebe so os pares que cabem (o (4,3) vira (4,2), o (1,10) vira (1,1)),
+# ver CRONOGRAMA_CHAMPAIGN_EFETIVO em varsob/passos.csv e no log.
+CRONOGRAMA_CHAMPAIGN = [(1, 15), (2, 8), (3, 5), (4, 3), (1, 15), (3, 5), (2, 8),
+                        (4, 3), (1, 10)]
+
+
 def tag_de(det):
     return det + ("_GPU" if det in R.NEURAL_DETECTORS else "")
 
 
-def indices_varsob():
+def indices_varsob(cronograma=CRONOGRAMA, ultimo=None):
+    """Indices selecionados; com `ultimo`, trunca cada segmento para caber."""
     idx = [0]
     passos = []
-    for n, k in CRONOGRAMA:
+    efetivo = []
+    for n, k in cronograma:
+        usados = 0
         for _ in range(k):
+            if ultimo is not None and idx[-1] + n > ultimo:
+                break
             idx.append(idx[-1] + n)
             passos.append(n)
-    return idx, passos
+            usados += 1
+        if usados:
+            efetivo.append((n, usados))
+    return idx, passos, efetivo
 
 
 def checar_alinhamento(img_dir, csv_path):
@@ -92,20 +114,30 @@ def checar_alinhamento(img_dir, csv_path):
 
 def preparar_varsob(rota):
     from pyproj import Geod
-    idx, passos = indices_varsob()
-    assert len(idx) == 141 and idx[-1] == 447, (len(idx), idx[-1])
+    if rota == "CHAMPAIGN_GRANDE":
+        src = os.path.join(RAIZ, rota, "mach_1.0")
+        csv_src = os.path.join(src, "Coord-Heading-Elev_1500_1.0.csv")
+        n_esp = 114
+        idx, passos, efetivo = indices_varsob(CRONOGRAMA_CHAMPAIGN, ultimo=n_esp - 1)
+        print(f"  VARSOB {rota}: cronograma efetivo {efetivo} "
+              f"({len(passos)} pares, ultimo indice {idx[-1]})", flush=True)
+    else:
+        src = os.path.join(RAIZ, rota, f"mach_{MACH_BASE}")
+        csv_src = os.path.join(src, f"Coord-Heading-Elev_1500_{MACH_BASE}.csv")
+        n_esp = 492
+        idx, passos, _ = indices_varsob()
+        assert len(idx) == 141 and idx[-1] == 447, (len(idx), idx[-1])
 
-    src = os.path.join(RAIZ, rota, f"mach_{MACH_BASE}")
     dst = os.path.join(RAIZ, rota, "_estudo_seletor", "varsob")
     img_dst = os.path.join(dst, "Resized")
     os.makedirs(img_dst, exist_ok=True)
 
-    df = pd.read_csv(os.path.join(src, f"Coord-Heading-Elev_1500_{MACH_BASE}.csv"))
-    if len(df) != 492:
-        raise RuntimeError(f"{rota}: CSV do Mach 0.5 com {len(df)} linhas (esperado 492)")
+    df = pd.read_csv(csv_src)
+    if len(df) != n_esp:
+        raise RuntimeError(f"{rota}: CSV fonte com {len(df)} linhas (esperado {n_esp})")
     src_img = os.path.join(src, "frames", "Resized")
     # a fonte tambem precisa estar alinhada (armadilha 1)
-    checar_alinhamento(src_img, os.path.join(src, f"Coord-Heading-Elev_1500_{MACH_BASE}.csv"))
+    checar_alinhamento(src_img, csv_src)
 
     sel = df.iloc[idx].reset_index(drop=True)
     esperado = [str(x).strip() for x in sel["File"]]
@@ -140,7 +172,17 @@ def rotas():
     for r in ("FLORESTA", "URBANO"):
         dst = os.path.join(RAIZ, r, "_estudo_seletor", "varsob")
         out[f"VARSOB_{r}"] = (dst, "Resized", "gt.csv", "results", r, MACH_BASE)
+    # Lote 2 (confirmacao): parametros URBANO em todas as cenas de Illinois
+    for r, h in (("CHAMPAIGN", 1500), ("CHAMPAIGN_ALT3500", 3500), ("CHAMPAIGN_ALT7000", 7000)):
+        out[r] = (os.path.join(RAIZ, r, "mach_1.0"), "frames/Resized",
+                  f"Coord-Heading-Elev_{h}_1.0.csv", "results/_seletor", "URBANO", 1.0)
+    out["VARSOB_CHAMPAIGN"] = (os.path.join(RAIZ, "CHAMPAIGN_GRANDE", "_estudo_seletor", "varsob"),
+                               "Resized", "gt.csv", "results", "URBANO", 1.0)
     return out
+
+
+LOTE1 = ["CHAMPAIGN_GRANDE", "VARSOB_FLORESTA", "VARSOB_URBANO"]
+LOTE2 = ["CHAMPAIGN", "CHAMPAIGN_ALT3500", "CHAMPAIGN_ALT7000", "VARSOB_CHAMPAIGN"]
 
 
 def rodar(nome, det, adot):
@@ -196,7 +238,9 @@ def resumo():
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--rota", nargs="+", default=list(rotas()))
+    ap.add_argument("--rota", nargs="+", choices=list(rotas()))
+    ap.add_argument("--lote", type=int, choices=[1, 2], default=1,
+                    help="1 = CHAMPAIGN_GRANDE + VARSOB FLORESTA/URBANO; 2 = confirmacao")
     ap.add_argument("--detector", nargs="+", default=DETECTORES, choices=DETECTORES)
     ap.add_argument("--preparar", action="store_true")
     ap.add_argument("--resumo", action="store_true")
@@ -205,9 +249,13 @@ def main():
     if args.resumo:
         resumo()
         return 0
+    args.rota = args.rota or (LOTE1 if args.lote == 1 else LOTE2)
+    varsob = {"VARSOB_FLORESTA": "FLORESTA", "VARSOB_URBANO": "URBANO",
+              "VARSOB_CHAMPAIGN": "CHAMPAIGN_GRANDE"}
     print("Preparando VARSOB...", flush=True)
-    for r in ("FLORESTA", "URBANO"):
-        preparar_varsob(r)
+    for nome in args.rota:
+        if nome in varsob:
+            preparar_varsob(varsob[nome])
     if args.preparar:
         return 0
 

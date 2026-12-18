@@ -1,0 +1,19 @@
+|--- log_inliers_SIFT <= 7.520
+|   |--- voo_sobrep <= 0.506
+|   |   |--- log_matches_SIFT <= 7.258
+|   |   |   |--- class: True
+|   |   |--- log_matches_SIFT >  7.258
+|   |   |   |--- class: True
+|   |--- voo_sobrep >  0.506
+|   |   |--- class: False
+|--- log_inliers_SIFT >  7.520
+|   |--- log_matches_SIFT <= 8.268
+|   |   |--- razao_inl_SIFT <= 0.988
+|   |   |   |--- class: False
+|   |   |--- razao_inl_SIFT >  0.988
+|   |   |   |--- class: False
+|   |--- log_matches_SIFT >  8.268
+|   |   |--- saturacao <= 120.209
+|   |   |   |--- class: False
+|   |   |--- saturacao >  120.209
+|   |   |   |--- class: False

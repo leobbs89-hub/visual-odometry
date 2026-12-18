@@ -23,7 +23,7 @@ POOL = S.POOL
 LAMS = np.r_[0, np.geomspace(0.02, 20, 30)]
 CASCATAS = [("SUPERPOINT_GPU", "SIFT"), ("AKAZE", "SIFT"), ("SUPERPOINT_GPU", "LOFTR_GPU")]
 MODELOS = ["lgbm", "rf", "mlp"]
-CUSTO_CARAC = 0.02      # s/par (medido em caracteristicas.py; arredondado para cima)
+CUSTO_CARAC = 0.063     # s/par, medido (caract_imagem 61 ms + caract_par 2 ms)
 
 
 def carregar():

@@ -1,0 +1,22 @@
+|--- razao_inl_AKAZE <= 0.726
+|   |--- razao_inl_AKAZE <= 0.620
+|   |   |--- voo_sobrep <= 0.224
+|   |   |   |--- class: True
+|   |   |--- voo_sobrep >  0.224
+|   |   |   |--- class: True
+|   |--- razao_inl_AKAZE >  0.620
+|   |   |--- fc_pico <= 0.036
+|   |   |   |--- class: False
+|   |   |--- fc_pico >  0.036
+|   |   |   |--- class: True
+|--- razao_inl_AKAZE >  0.726
+|   |--- razao_inl_AKAZE <= 0.888
+|   |   |--- voo_gsd <= 2.669
+|   |   |   |--- class: False
+|   |   |--- voo_gsd >  2.669
+|   |   |   |--- class: False
+|   |--- razao_inl_AKAZE >  0.888
+|   |   |--- saturacao <= 120.209
+|   |   |   |--- class: False
+|   |   |--- saturacao >  120.209
+|   |   |   |--- class: False
