@@ -170,6 +170,64 @@ proposta:
   abstenção: só 27 pares em 5124 em que "não estimar" seria melhor.
 - **Escalar para a mediana de 3 descritores** em vez do SIFT: o pior caso subiu de 3,1% para 9,0%.
 
+### 3.5 Atualização de 2026-12-18: 56 sequências e híbrido com mais descritores
+O estudo de altitude do URBANO já estava capturado e rodado desde 2026-10-16 (§12.6c do
+`resultados_experimentos.md`). As 16 sequências dele entraram no leave-one-route-out, que passou
+de 40 para **56 sequências (28 por rota, agora balanceado)**. O replay continua reproduzindo o
+pipeline (diferença máxima de 30 m na ALTITUDE). Os dados de 40 sequências estão guardados em
+`dados/_40seq_2026-12-17/`. Script: `scripts/avaliar_v4.py`, políticas em `scripts/politicas_v4.py`.
+Todas usam LightGBM com as características LEVE (PAR + VOO) e os inliers do descritor barato.
+
+Variantes testadas, cada uma mudando uma coisa no híbrido:
+- **H2 a>b**: o híbrido de dois níveis com outros pares (barato a, alvo b);
+- **H_MELHOR**: roda o SuperPoint e, se escalar, vai para o candidato com menor risco previsto
+  entre AKAZE, SIFT, LoFTR e MatchFormer (um classificador por candidato);
+- **C3 a>b>c**: cascata de três níveis, com um classificador por nível;
+- **CONS a+b>c**: roda dois descritores baratos sempre e dá ao classificador a discordância de
+  guinada e de distância entre eles; escala para c se o risco passar do limiar.
+
+| GPU (56 seq.) | média | mediana | pior | custo rel. SIFT | gap fechado (média/mediana) |
+|---|---|---|---|---|---|
+| oráculo (VBS) | 0,421 | 0,281 | 3,36 | 0,65 | 1 / 1 |
+| **H2 SP>SIFT [precisão]** | **0,586** | **0,428** | 3,07 | 1,07 | **0,18 / 0,31** |
+| CONS SP+LoFTR>SIFT [precisão] | 0,605 | 0,504 | 3,03 | 1,17 | 0,08 / −0,05 |
+| SIFT fixo (SBS) | 0,622 | 0,494 | 3,07 | 1,00 | 0 / 0 |
+| C3 SP>AKAZE>SIFT [precisão] | 0,645 | 0,505 | 3,07 | 0,92 | −0,11 / −0,05 |
+| H2 LoFTR>SIFT [precisão] | 0,645 | 0,522 | 3,07 | 0,81 | −0,12 / −0,13 |
+| H2 LoFTR>SIFT [econômico] | 0,725 | 0,508 | 3,07 | 0,57 | −0,52 / −0,07 |
+| H_MELHOR SP>{AKAZE,SIFT,LoFTR,MF} | 0,733 | 0,519 | 5,05 | 0,98 | −0,56 / −0,12 |
+| H2 SP>MF | 0,763 | 0,604 | 4,27 | 0,78 | — |
+| H2 SP>LoFTR | 1,232 | 0,645 | 13,1 | 0,48 | — |
+| H2 SP>AKAZE | 2,562 | 0,784 | 48,4 | 0,35 | — |
+
+| CPU (ORB/AKAZE/SIFT, 56 seq.) | média | mediana | pior | custo rel. SIFT |
+|---|---|---|---|---|
+| CONS ORB+AKAZE>SIFT [precisão] | 0,614 | 0,465 | 3,07 | 1,28 |
+| SIFT fixo | 0,622 | 0,494 | 3,07 | 1,00 |
+| H2 ORB>SIFT [precisão] | 0,630 | 0,486 | 3,07 | 1,16 |
+| H2 AKAZE>SIFT [precisão] | 0,663 | 0,530 | 3,07 | 0,85 |
+| H2 AKAZE>SIFT [econômico] | 0,687 | 0,556 | 3,07 | 0,78 |
+| C3 ORB>AKAZE>SIFT | 0,72–0,73 | 0,57–0,61 | 3,07 | 0,97–1,04 |
+
+Leitura:
+- **Mais descritores não ajudaram.** O melhor continua sendo o híbrido de dois níveis SP>SIFT. Com
+  56 sequências, ele melhora o SIFT em média (0,586 contra 0,622%) e mediana (0,428 contra
+  0,494%) pelo mesmo custo (1,07×), mas com o limiar "precisão" ele escala 66% dos pares. O ganho
+  vem quase todo do estudo de altitude (rotas retas: FLORESTA 0,55 contra 0,62%; URBANO 0,43
+  contra 0,50%), onde o SuperPoint acerta os pares fáceis melhor que o SIFT. Na campanha principal
+  empata e no estudo de sobreposição fica 0,01–0,04 p.p. pior.
+- **O alvo da escalada tem de ser o SIFT.** Escalar para AKAZE, LoFTR ou MatchFormer, mais
+  baratos, piora muito: eles falham nos mesmos pares difíceis (sobreposição baixa) em que o
+  SuperPoint falha, e o SIFT é o único que aguenta até ~10–20% (estudo de sobreposição). Escolher
+  o alvo por risco previsto (H_MELHOR) também piora: os classificadores não ordenam bem os
+  descritores robustos entre si.
+- **Cascata de três níveis e consenso entre dois baratos não superam o de dois níveis.** O
+  consenso SP+LoFTR fica perto (0,605%), mas custa 17% a mais que o SIFT.
+- **CPU:** nenhuma política bate o SIFT com custo menor. O AKAZE>SIFT economiza 15–22% do tempo
+  com 7–10% a mais de erro médio (na versão de 40 sequências era 44% do tempo com 16% a mais).
+- **Descritores novos** (ALIKED e DISK com LightGlue) estão sendo integrados e rodados nas 56
+  sequências, para entrar no pool; resultado em seção própria quando terminar.
+
 ## 4. Ameaças à validade
 - Só duas cenas de treino. O leave-one-route-out é o teste mais duro possível, mas é uma amostra
   de 2. A conclusão "a textura não generaliza" vale para floresta ↔ cidade. Com mais cenas, um

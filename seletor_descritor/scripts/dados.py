@@ -65,11 +65,13 @@ def celulas():
             b = os.path.join(ROTAS_DIR, rota, "_estudo_sobreposicao", f"sub{n}")
             out.append(dict(fonte="SOBREP", rota=rota, sub=f"N{n}", base=b,
                             gt=os.path.join(b, "gt.csv"), res=os.path.join(b, "results")))
-    for h in (1000, 1500, 2250, 3000):
-        for n in (1, 2, 3, 4):
-            b = os.path.join(ROTAS_DIR, "FLORESTA", "_estudo_altitude_reta", f"alt{h}", f"sub{n}")
-            out.append(dict(fonte="ALTITUDE", rota="FLORESTA", sub=f"H{h}N{n}", base=b,
-                            gt=os.path.join(b, "gt.csv"), res=os.path.join(b, "results")))
+    # URBANO (rumo 90, 130 quadros) capturado e rodado em 2026-10-16; incluido em 2026-12-18
+    for rota in ("FLORESTA", "URBANO"):
+        for h in (1000, 1500, 2250, 3000):
+            for n in (1, 2, 3, 4):
+                b = os.path.join(ROTAS_DIR, rota, "_estudo_altitude_reta", f"alt{h}", f"sub{n}")
+                out.append(dict(fonte="ALTITUDE", rota=rota, sub=f"H{h}N{n}", base=b,
+                                gt=os.path.join(b, "gt.csv"), res=os.path.join(b, "results")))
     for c in out:
         c["id"] = f"{c['fonte']}/{c['rota']}/{c['sub']}"
     return out
