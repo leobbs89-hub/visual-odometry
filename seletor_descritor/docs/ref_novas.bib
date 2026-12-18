@@ -1,0 +1,477 @@
+% Entradas novas para o seletor automático de descritor (revisão de literatura
+% de 2026-12-17). Metadados conferidos no Crossref (api.crossref.org/works/<DOI>)
+% ou na página do arXiv/PMLR/JMLR/NeurIPS indicada em cada comentário.
+% Nenhuma destas chaves existe em Dissertacao/LaTeX/Referencias/referencias.bib.
+
+% ---------------------------------------------------------------------------
+% 1. Seleção de algoritmos por instância
+% ---------------------------------------------------------------------------
+
+@incollection{rice1976algorithm,
+  author    = {Rice, John R.},
+  title     = {The Algorithm Selection Problem},
+  booktitle = {Advances in Computers},
+  volume    = {15},
+  pages     = {65--118},
+  publisher = {Elsevier},
+  year      = {1976},
+  doi       = {10.1016/S0065-2458(08)60520-3}
+}
+% Crossref: Advances in Computers, p. 65-118, 1976. Volume 15 é o da série
+% (o registro do Crossref não traz o campo volume; conferir no PDF se citar).
+
+@incollection{kotthoff2016algorithm,
+  author    = {Kotthoff, Lars},
+  title     = {Algorithm Selection for Combinatorial Search Problems: A Survey},
+  booktitle = {Data Mining and Constraint Programming},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {149--190},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-50137-6_7}
+}
+% Crossref (container: LNCS / Data Mining and Constraint Programming).
+% Preprint em arXiv:1210.7959 (out. 2012).
+
+@article{kerschke2019automated,
+  author  = {Kerschke, Pascal and Hoos, Holger H. and Neumann, Frank and Trautmann, Heike},
+  title   = {Automated Algorithm Selection: Survey and Perspectives},
+  journal = {Evolutionary Computation},
+  volume  = {27},
+  number  = {1},
+  pages   = {3--45},
+  year    = {2019},
+  doi     = {10.1162/evco_a_00242}
+}
+% Crossref. Resumo: "for practically any computational problem that has been
+% intensely studied, different instances are best solved using different
+% algorithms".
+
+@article{xu2008satzilla,
+  author  = {Xu, Lin and Hutter, Frank and Hoos, Holger H. and Leyton-Brown, Kevin},
+  title   = {{SATzilla}: Portfolio-based Algorithm Selection for {SAT}},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {32},
+  pages   = {565--606},
+  year    = {2008},
+  doi     = {10.1613/jair.2490}
+}
+
+@article{leytonbrown2009empirical,
+  author  = {Leyton-Brown, Kevin and Nudelman, Eugene and Shoham, Yoav},
+  title   = {Empirical Hardness Models: Methodology and a Case Study on Combinatorial Auctions},
+  journal = {Journal of the ACM},
+  volume  = {56},
+  number  = {4},
+  pages   = {1--52},
+  year    = {2009},
+  doi     = {10.1145/1538902.1538906}
+}
+% Crossref traz o título curto "Empirical hardness models"; o subtítulo é o da
+% versão publicada no JACM (conferir no PDF antes de usar o subtítulo).
+
+@article{bischl2016aslib,
+  author  = {Bischl, Bernd and Kerschke, Pascal and Kotthoff, Lars and Lindauer, Marius and
+             Malitsky, Yuri and Fr{\'e}chette, Alexandre and Hoos, Holger and Hutter, Frank and
+             Leyton-Brown, Kevin and Tierney, Kevin and Vanschoren, Joaquin},
+  title   = {{ASlib}: A Benchmark Library for Algorithm Selection},
+  journal = {Artificial Intelligence},
+  volume  = {237},
+  pages   = {41--58},
+  year    = {2016},
+  doi     = {10.1016/j.artint.2016.04.003}
+}
+
+@article{lindauer2019algorithm,
+  author  = {Lindauer, Marius and van Rijn, Jan N. and Kotthoff, Lars},
+  title   = {The Algorithm Selection Competitions 2015 and 2017},
+  journal = {Artificial Intelligence},
+  volume  = {272},
+  pages   = {86--100},
+  year    = {2019},
+  doi     = {10.1016/j.artint.2018.10.004}
+}
+% Crossref + texto do preprint (arXiv:1805.01214v2), Seção 2.4: define SBS
+% ("individual algorithm performing best on all training instances") e VBS
+% ("also called oracle performance"), e a lacuna normalizada
+% m^_s = (m_s - m_VBS)/(m_SBS - m_VBS), 0 = VBS, 1 = SBS (Eq. 2). Também diz que
+% o custo de calcular as features "has to be taken into account".
+
+% ---------------------------------------------------------------------------
+% 2. Seleção/troca de detector ou de algoritmo de VO; avaliações de descritores
+% ---------------------------------------------------------------------------
+
+@incollection{holtz2016learning,
+  author    = {Holtz, Kristen and Maturana, Daniel and Scherer, Sebastian},
+  title     = {Learning a Context-Dependent Switching Strategy for Robust Visual Odometry},
+  booktitle = {Field and Service Robotics (FSR 2015)},
+  series    = {Springer Tracts in Advanced Robotics},
+  pages     = {249--263},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-27702-8_17}
+}
+% Crossref + página do CMU RI (publications.ri.cmu.edu). Random Forest
+% regressor prevê o erro de cada algoritmo de VO a partir de features da
+% entrada e troca para o melhor; -3,5% (translação) e -4,3% (ângulo) de erro
+% relativo frente ao melhor algoritmo isolado.
+
+@incollection{ferrarini2016automatic,
+  author    = {Ferrarini, Bruno and Ehsan, Shoaib and Rehman, Naveed Ur and Leonardis, Ale{\v{s}} and McDonald-Maier, Klaus D.},
+  title     = {Automatic Selection of the Optimal Local Feature Detector},
+  booktitle = {Image Analysis and Recognition (ICIAR 2016)},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {284--289},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-41501-7_32}
+}
+% Crossref + arXiv:1605.06094: estima o tipo e a intensidade da transformação
+% que afeta a imagem e escolhe o detector mais repetível nessas condições.
+
+@misc{nascivera2026online,
+  author       = {Nascivera, Simone and Bauersfeld, Leonard and Delaune, Jeff and Scaramuzza, Davide},
+  title        = {Online Adaptation of Visual Odometry Frontends with Image-Conditioned Reinforcement Learning},
+  howpublished = {arXiv:2603.21785},
+  year         = {2026},
+  note         = {Preprint, sem revis{\~a}o por pares at{\'e} a data de acesso. Dispon{\'i}vel em: \url{https://arxiv.org/abs/2603.21785}. Acesso em: 17 dez. 2026}
+}
+% Página do arXiv (v2, 17 set. 2026): política de RL condicionada à imagem
+% escolhe limiar do FAST, janela do KLT e limiar do RANSAC a cada passo;
+% ATE médio até 8% menor e tempo até 57% menor que parâmetros fixos.
+
+@article{gauglitz2011evaluation,
+  author  = {Gauglitz, Steffen and H{\"o}llerer, Tobias and Turk, Matthew},
+  title   = {Evaluation of Interest Point Detectors and Feature Descriptors for Visual Tracking},
+  journal = {International Journal of Computer Vision},
+  volume  = {94},
+  number  = {3},
+  pages   = {335--360},
+  year    = {2011},
+  doi     = {10.1007/s11263-011-0431-5}
+}
+
+@inproceedings{tareen2018comparative,
+  author    = {Tareen, Shaharyar Ahmed Khan and Saleem, Zahra},
+  title     = {A Comparative Analysis of {SIFT}, {SURF}, {KAZE}, {AKAZE}, {ORB}, and {BRISK}},
+  booktitle = {Proceedings of the International Conference on Computing, Mathematics and Engineering Technologies (iCoMET)},
+  pages     = {1--10},
+  year      = {2018},
+  doi       = {10.1109/ICOMET.2018.8346440}
+}
+
+@inproceedings{ferrarini2019visual,
+  author    = {Ferrarini, Bruno and Waheed, Maria and Waheed, Sania and Ehsan, Shoaib and Milford, Michael and McDonald-Maier, Klaus D.},
+  title     = {Visual Place Recognition for Aerial Robotics: Exploring Accuracy-Computation Trade-off for Local Image Descriptors},
+  booktitle = {Proceedings of the NASA/ESA Conference on Adaptive Hardware and Systems (AHS)},
+  pages     = {103--108},
+  year      = {2019},
+  doi       = {10.1109/AHS.2019.00011}
+}
+% Crossref + arXiv:1908.00258: compara descritores locais em imagens aéreas
+% medindo precisão e custo; em hardware embarcado limitado, abrir mão de
+% alguma precisão é inevitável.
+
+% ---------------------------------------------------------------------------
+% 3. Previsão de desempenho a partir da imagem; textura e frequência
+% ---------------------------------------------------------------------------
+
+@inproceedings{hartmann2014predicting,
+  author    = {Hartmann, Wilfried and Havlena, Michal and Schindler, Konrad},
+  title     = {Predicting Matchability},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {9--16},
+  year      = {2014},
+  doi       = {10.1109/CVPR.2014.9}
+}
+
+@article{haralick1973textural,
+  author  = {Haralick, Robert M. and Shanmugam, K. and Dinstein, Its'hak},
+  title   = {Textural Features for Image Classification},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics},
+  volume  = {SMC-3},
+  number  = {6},
+  pages   = {610--621},
+  year    = {1973},
+  doi     = {10.1109/TSMC.1973.4309314}
+}
+
+@inproceedings{pechpacheco2000diatom,
+  author    = {Pech-Pacheco, J. L. and Crist{\'o}bal, G. and Chamorro-Mart{\'i}nez, J. and Fern{\'a}ndez-Valdivia, J.},
+  title     = {Diatom Autofocusing in Brightfield Microscopy: A Comparative Study},
+  booktitle = {Proceedings of the 15th International Conference on Pattern Recognition (ICPR)},
+  volume    = {3},
+  pages     = {314--317},
+  year      = {2000},
+  doi       = {10.1109/ICPR.2000.903548}
+}
+% Crossref. Origem usual da "variância do Laplaciano" como medida de foco
+% (atribuição conferida só pelos metadados; conferir no PDF a seção do operador).
+
+@article{pertuz2013analysis,
+  author  = {Pertuz, Said and Puig, Domenec and Garcia, Miguel Angel},
+  title   = {Analysis of Focus Measure Operators for Shape-from-Focus},
+  journal = {Pattern Recognition},
+  volume  = {46},
+  pages   = {1415--1432},
+  year    = {2013},
+  doi     = {10.1016/j.patcog.2012.11.011}
+}
+% Crossref (busca bibliográfica): volume 46, p. 1415-1432. O número (5) não
+% veio no registro consultado; conferir antes de usar.
+
+@article{vanderschaaf1996modelling,
+  author  = {van der Schaaf, A. and van Hateren, J. H.},
+  title   = {Modelling the Power Spectra of Natural Images: Statistics and Information},
+  journal = {Vision Research},
+  volume  = {36},
+  number  = {17},
+  pages   = {2759--2770},
+  year    = {1996},
+  doi     = {10.1016/0042-6989(96)00002-8}
+}
+
+@article{torralba2003statistics,
+  author  = {Torralba, Antonio and Oliva, Aude},
+  title   = {Statistics of Natural Image Categories},
+  journal = {Network: Computation in Neural Systems},
+  volume  = {14},
+  number  = {3},
+  pages   = {391--412},
+  year    = {2003},
+  doi     = {10.1088/0954-898X_14_3_302}
+}
+
+@inproceedings{shi1994good,
+  author    = {Shi, Jianbo and Tomasi, Carlo},
+  title     = {Good Features to Track},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {593--600},
+  year      = {1994},
+  doi       = {10.1109/CVPR.1994.323794}
+}
+
+@inproceedings{zhang2017active,
+  author    = {Zhang, Zichao and Forster, Christian and Scaramuzza, Davide},
+  title     = {Active Exposure Control for Robust Visual Odometry in {HDR} Environments},
+  booktitle = {Proceedings of the IEEE International Conference on Robotics and Automation (ICRA)},
+  pages     = {3894--3901},
+  year      = {2017},
+  doi       = {10.1109/ICRA.2017.7989449}
+}
+
+@article{mousavi2021using,
+  author  = {Mousavi, Vahid and Varshosaz, Masood and Remondino, Fabio},
+  title   = {Using Information Content to Select Keypoints for {UAV} Image Matching},
+  journal = {Remote Sensing},
+  volume  = {13},
+  number  = {7},
+  pages   = {1302},
+  year    = {2021},
+  doi     = {10.3390/rs13071302}
+}
+% Página da MDPI: entropia, saliência e coeficiente de textura para filtrar
+% pontos de SIFT/SURF/MSER/BRISK em pares de imagens de VANT.
+
+% ---------------------------------------------------------------------------
+% 4. Introspecção / previsão de falha
+% ---------------------------------------------------------------------------
+
+@inproceedings{daftry2016introspective,
+  author    = {Daftry, Shreyansh and Zeng, Sam and Bagnell, J. Andrew and Hebert, Martial},
+  title     = {Introspective Perception: Learning to Predict Failures in Vision Systems},
+  booktitle = {Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {1743--1750},
+  year      = {2016},
+  doi       = {10.1109/IROS.2016.7759279}
+}
+% Crossref + arXiv:1607.08665: prevê falha a partir da entrada bruta do
+% sensor; demonstrado em voo autônomo de micro-VANT.
+
+@article{gurau2018learn,
+  author  = {Gur{\u{a}}u, Corina and Rao, Dushyant and Tong, Chi Hay and Posner, Ingmar},
+  title   = {Learn from Experience: Probabilistic Prediction of Perception Performance to Avoid Failure},
+  journal = {The International Journal of Robotics Research},
+  volume  = {37},
+  number  = {9},
+  pages   = {981--995},
+  year    = {2018},
+  doi     = {10.1177/0278364917730603}
+}
+% Crossref (impresso 2018; online em out. 2017).
+
+@inproceedings{rabiee2021ivslam,
+  author    = {Rabiee, Sadegh and Biswas, Joydeep},
+  title     = {{IV-SLAM}: Introspective Vision for Simultaneous Localization and Mapping},
+  booktitle = {Proceedings of the 2020 Conference on Robot Learning (CoRL)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {155},
+  pages     = {1100--1109},
+  year      = {2021},
+  note      = {Preprint em arXiv:2008.02760}
+}
+% PMLR v155 (rabiee21a) e arXiv:2008.02760: modelo de ruído das features
+% dependente do contexto da imagem, aprendido de forma autossupervisionada.
+
+% ---------------------------------------------------------------------------
+% 5. Ensembles e mistura de especialistas
+% ---------------------------------------------------------------------------
+
+@article{jacobs1991adaptive,
+  author  = {Jacobs, Robert A. and Jordan, Michael I. and Nowlan, Steven J. and Hinton, Geoffrey E.},
+  title   = {Adaptive Mixtures of Local Experts},
+  journal = {Neural Computation},
+  volume  = {3},
+  number  = {1},
+  pages   = {79--87},
+  year    = {1991},
+  doi     = {10.1162/neco.1991.3.1.79}
+}
+
+@article{yuksel2012twenty,
+  author  = {Yuksel, Seniha Esen and Wilson, Joseph N. and Gader, Paul D.},
+  title   = {Twenty Years of Mixture of Experts},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume  = {23},
+  number  = {8},
+  pages   = {1177--1193},
+  year    = {2012},
+  doi     = {10.1109/TNNLS.2012.2200299}
+}
+
+@inproceedings{dietterich2000ensemble,
+  author    = {Dietterich, Thomas G.},
+  title     = {Ensemble Methods in Machine Learning},
+  booktitle = {Multiple Classifier Systems (MCS 2000)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {1857},
+  pages     = {1--15},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  year      = {2000},
+  doi       = {10.1007/3-540-45014-9_1}
+}
+% Crossref (container: LNCS / Multiple Classifier Systems). O volume 1857 é o
+% do LNCS deste MCS; não veio no registro do Crossref, conferir.
+
+% ---------------------------------------------------------------------------
+% 6. Classificadores tabulares, importância e validação
+% ---------------------------------------------------------------------------
+
+@article{breiman2001random,
+  author  = {Breiman, Leo},
+  title   = {Random Forests},
+  journal = {Machine Learning},
+  volume  = {45},
+  number  = {1},
+  pages   = {5--32},
+  year    = {2001},
+  doi     = {10.1023/A:1010933404324}
+}
+
+@article{friedman2001greedy,
+  author  = {Friedman, Jerome H.},
+  title   = {Greedy Function Approximation: A Gradient Boosting Machine},
+  journal = {The Annals of Statistics},
+  volume  = {29},
+  number  = {5},
+  pages   = {1189--1232},
+  year    = {2001},
+  doi     = {10.1214/aos/1013203451}
+}
+
+@inproceedings{chen2016xgboost,
+  author    = {Chen, Tianqi and Guestrin, Carlos},
+  title     = {{XGBoost}: A Scalable Tree Boosting System},
+  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {785--794},
+  year      = {2016},
+  doi       = {10.1145/2939672.2939785}
+}
+
+@article{roberts2017cross,
+  author  = {Roberts, David R. and Bahn, Volker and Ciuti, Simone and Boyce, Mark S. and Elith, Jane and
+             Guillera-Arroita, Gurutzeta and Hauenstein, Severin and Lahoz-Monfort, Jos{\'e} J. and
+             Schr{\"o}der, Boris and Thuiller, Wilfried and Warton, David I. and Wintle, Brendan A. and
+             Hartig, Florian and Dormann, Carsten F.},
+  title   = {Cross-Validation Strategies for Data with Temporal, Spatial, Hierarchical, or Phylogenetic Structure},
+  journal = {Ecography},
+  volume  = {40},
+  number  = {8},
+  pages   = {913--929},
+  year    = {2017},
+  doi     = {10.1111/ecog.02881}
+}
+% Crossref (resumo): "We recommend that block cross-validation be used
+% wherever dependence structures exist in a dataset".
+
+@article{strobl2007bias,
+  author  = {Strobl, Carolin and Boulesteix, Anne-Laure and Zeileis, Achim and Hothorn, Torsten},
+  title   = {Bias in Random Forest Variable Importance Measures: Illustrations, Sources and a Solution},
+  journal = {BMC Bioinformatics},
+  volume  = {8},
+  pages   = {25},
+  year    = {2007},
+  doi     = {10.1186/1471-2105-8-25}
+}
+
+@article{fisher2019all,
+  author  = {Fisher, Aaron and Rudin, Cynthia and Dominici, Francesca},
+  title   = {All Models are Wrong, but Many are Useful: Learning a Variable's Importance by Studying an Entire Class of Prediction Models Simultaneously},
+  journal = {Journal of Machine Learning Research},
+  volume  = {20},
+  number  = {177},
+  pages   = {1--81},
+  year    = {2019}
+}
+% Página do JMLR (jmlr.org/papers/v20/18-760.html). Sem DOI.
+
+@inproceedings{grinsztajn2022why,
+  author    = {Grinsztajn, L{\'e}o and Oyallon, Edouard and Varoquaux, Ga{\"e}l},
+  title     = {Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022), Datasets and Benchmarks Track},
+  year      = {2022},
+  doi       = {10.52202/068431-0037},
+  note      = {Preprint em arXiv:2207.08815}
+}
+% Página dos anais do NeurIPS (papers.nips.cc). Páginas não listadas ali.
+
+% ---------------------------------------------------------------------------
+% 7. Seleção sensível a custo / cascatas / embarcados
+% ---------------------------------------------------------------------------
+
+@inproceedings{viola2001rapid,
+  author    = {Viola, Paul and Jones, Michael},
+  title     = {Rapid Object Detection Using a Boosted Cascade of Simple Features},
+  booktitle = {Proceedings of the IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR)},
+  volume    = {1},
+  pages     = {I-511--I-518},
+  year      = {2001},
+  doi       = {10.1109/CVPR.2001.990517}
+}
+
+@inproceedings{bolukbasi2017adaptive,
+  author    = {Bolukbasi, Tolga and Wang, Joseph and Dekel, Ofer and Saligrama, Venkatesh},
+  title     = {Adaptive Neural Networks for Efficient Inference},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {70},
+  pages     = {527--536},
+  year      = {2017}
+}
+% Página do PMLR (v70/bolukbasi17a). Preprint arXiv:1702.07811.
+
+@inproceedings{taylor2018adaptive,
+  author    = {Taylor, Ben and Sanz Marco, Vicent and Wolff, Willy and Elkhatib, Yehia and Wang, Zheng},
+  title     = {Adaptive Deep Learning Model Selection on Embedded Systems},
+  booktitle = {Proceedings of the 19th ACM SIGPLAN/SIGBED International Conference on Languages, Compilers, and Tools for Embedded Systems (LCTES)},
+  pages     = {31--43},
+  year      = {2018},
+  doi       = {10.1145/3211332.3211336}
+}
+% Crossref + arXiv:1805.04252: modelo preditivo treinado offline escolhe, por
+% entrada, qual rede rodar num Jetson TX2; +7,52% de acurácia e 1,8x menos
+% tempo frente à rede mais capaz usada sozinha.
