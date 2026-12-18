@@ -14,6 +14,7 @@ Uso:
 import sys
 import os
 import shutil
+import time
 import traceback
 import argparse
 from pathlib import Path
@@ -37,77 +38,81 @@ MACHS     = [0.5, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0]
 DETECTORS = ["ORB", "AKAZE", "SIFT", "SUPERPOINT", "LOFTR", "MATCHFORMER"]
 
 NEURAL_DETECTORS = {"SUPERPOINT", "LOFTR", "MATCHFORMER"}
+# Só estes rodam variante CPU — MatchFormer roda sempre só em GPU (mesmo sem --no-cpu).
+CPU_DETECTORS = {"SUPERPOINT", "LOFTR"}
 # (tag usada no nome da pasta, device passado ao pipeline)
 NEURAL_RUNS = [("GPU", "auto"), ("CPU", "cpu")]
+GPU_ONLY_RUNS = [("GPU", "auto")]
 
 # Derivado do recorte vigente (utils.FRAME_RECORTE_PX), não hardcoded — ver
 # camera_do_recorte() para o porquê.
 CAMERA = camera_do_recorte()
 
+# Parametros adotados pela OFAT v2 (2026-10-01/02; ver Tese/ofat_v2.py e
+# Tese/Imagens/otimizacao_descritores_v2/params_adotados.json). Mudancas em
+# relacao a OFAT original: par = 1o par de cada rota quadrada a Mach 1.0; o
+# numero maximo de pontos NAO e otimizado, e sim um orcamento comum de
+# ORCAMENTO_PONTOS para ORB/SIFT/SuperPoint; parametros nao listados ficam no
+# padrao da biblioteca; padrao mantido quando fica a menos de 1% do melhor.
+# Configuracoes da campanha anterior em rodar_experimentos.py.bak_pre_ofatv2.
+ORCAMENTO_PONTOS = 10000
+
+# LightGlue sem poda adaptativa nem parada antecipada: com a configuracao acima,
+# o modo adaptativo na GPU devolvia indices de match invalidos ou corrompidos
+# (ver detectors.py::SuperPointDetector).
+_LIGHTGLUE = {"depth_confidence": -1, "width_confidence": -1}
+
 _DET_PARAMS = {
     "ORB": {
-        "orb": {
-            "nfeatures":     3000,
-            "scaleFactor":   1.1,
-            "nlevels":       4,
-            "edgeThreshold": 15,
-            "firstLevel":    0,
-            "WTA_K":         2,
-            "scoreType":     "HARRIS",
-            "patchSize":     31,
-        }
+        "FLORESTA": {"orb": {"nfeatures": ORCAMENTO_PONTOS, "scaleFactor": 1.1,
+                             "nlevels": 4, "edgeThreshold": 15}},
+        "URBANO":   {"orb": {"nfeatures": ORCAMENTO_PONTOS, "scaleFactor": 1.1,
+                             "nlevels": 8, "edgeThreshold": 15}},
     },
     "AKAZE": {
-        "akaze": {
-            "descriptor_type":     "MLDB",
-            "descriptor_size":     0,
-            "descriptor_channels": 3,
-            "threshold":           0.0001,
-            "nOctaves":            2,
-            "nOctaveLayers":       6,
-            "diffusivity":         "PM_G1",
-        }
+        "FLORESTA": {"akaze": {"threshold": 0.0001, "nOctaves": 4, "nOctaveLayers": 4,
+                               "descriptor_channels": 3, "diffusivity": "PM_G2"}},
+        "URBANO":   {"akaze": {"threshold": 0.0001, "nOctaves": 4, "nOctaveLayers": 6,
+                               "descriptor_channels": 3, "diffusivity": "PM_G1"}},
     },
     "SIFT": {
-        "FLORESTA": {
-            "sift": {
-                "nfeatures":          3000,
-                "nOctaveLayers":       3,
-                "contrastThreshold":   0.04,
-                "edgeThreshold":       10,
-                "sigma":                1.6,
-            }
-        },
-        "URBANO": {
-            "sift": {
-                "nfeatures":          3000,
-                "nOctaveLayers":       4,
-                "contrastThreshold":   0.01,
-                "edgeThreshold":       20,
-                "sigma":                1.2,
-            }
-        },
+        "FLORESTA": {"sift": {"nfeatures": ORCAMENTO_PONTOS, "contrastThreshold": 0.01,
+                              "edgeThreshold": 20, "sigma": 1.2, "nOctaveLayers": 5}},
+        "URBANO":   {"sift": {"nfeatures": ORCAMENTO_PONTOS, "contrastThreshold": 0.02,
+                              "edgeThreshold": 20, "sigma": 1.6, "nOctaveLayers": 3}},
     },
     "SUPERPOINT": {
-        "FLORESTA": {
-            "superpoint": {
-                "detection_threshold": 0.0005,
-                "nms_radius":          2,
-                "max_num_keypoints":   1024,
-            }
-        },
-        "URBANO": {
-            "superpoint": {
-                "detection_threshold": 0.0005,
-                "nms_radius":          4,
-                "max_num_keypoints":   4096,
-            }
-        },
+        rota: {"superpoint": {"detection_threshold": 0.0005, "nms_radius": 2,
+                              "max_num_keypoints": ORCAMENTO_PONTOS,
+                              "lightglue": dict(_LIGHTGLUE)}}
+        for rota in ("FLORESTA", "URBANO")
     },
     "LOFTR": {
-        "loftr": {"pretrained": "outdoor"}
+        rota: {"loftr": {"pretrained": "outdoor"}} for rota in ("FLORESTA", "URBANO")
     },
 }
+
+# Teste da razao de Lowe (so detectores classicos), por descritor e rota.
+_NN_RATIO = {
+    "ORB":   {"FLORESTA": 0.9, "URBANO": 0.9},
+    "AKAZE": {"FLORESTA": 0.9, "URBANO": 0.9},
+    "SIFT":  {"FLORESTA": 0.9, "URBANO": 0.8},
+}
+
+# Parâmetros do estudo de map matching (Fase 7): SUPERPOINT como detector
+# absoluto, com os valores que deram MAP_OK 100% em CHAMPAIGN (ver
+# map_matching_naip/CLAUDE.md, seção "Fix do 'runaway': busca de ângulo").
+# map_tif é relativo a paths.base_path (mach_X/), por isso "../map_esri.tif".
+MAP_MATCHING_PARAMS = {
+    "enabled":                 True,
+    "absolute_detector":       "SUPERPOINT",
+    "interval":                1,
+    "roi_margin_factor":       1.3,
+    "scale_search_step":       0.05,
+    "angle_search_range_deg":  30.0,
+    "angle_search_candidates": 5,
+}
+MAP_TIF_RELATIVO = "../map_esri.tif"
 
 _MATCHFORMER_PARAMS = {
     "matchformer": {
@@ -179,18 +184,30 @@ def preparar_pasta_imagens(rota: str, mach: float) -> str:
     return str(resized)
 
 
+def _det_params_para(detector: str, rota: str) -> dict:
+    if detector == "MATCHFORMER":
+        return {}
+    import copy
+    return copy.deepcopy(_DET_PARAMS[detector][rota])
+
+
+def nn_ratio_para(detector: str, rota: str) -> float:
+    return _NN_RATIO.get(detector, {}).get(rota, 0.9)
+
+
 def montar_cfg(rota: str, mach: float, detector: str,
-               device: str, output_folder: str) -> dict:
+               device: str, output_folder: str, map_matching: bool = False) -> dict:
     """
     Monta config no formato esperado por montar_config() de main.py.
     output_folder: nome da subpasta dentro de results/ (ex: 'ORB', 'SUPERPOINT_GPU').
+    map_matching: se True, ativa o módulo de localização absoluta com
+    SUPERPOINT (ver MAP_MATCHING_PARAMS) contra o mapa base ESRI da rota.
     """
-    if detector in ("SUPERPOINT", "SIFT"):
-        det_params = dict(_DET_PARAMS[detector][rota])
-    elif detector == "MATCHFORMER":
-        det_params = {}
-    else:
-        det_params = dict(_DET_PARAMS[detector])
+    det_params = {**_det_params_para(detector, rota), **_MATCHFORMER_PARAMS}
+    if map_matching and detector != "SUPERPOINT":
+        # O detector absoluto (SUPERPOINT) precisa dos próprios parâmetros
+        # mesmo quando não é o detector principal da odometria.
+        det_params.update(_det_params_para("SUPERPOINT", rota))
 
     return {
         "detector": detector,
@@ -201,20 +218,22 @@ def montar_cfg(rota: str, mach: float, detector: str,
             "images":       preparar_pasta_imagens(rota, mach),
             "ground_truth": f"Coord-Heading-Elev_1500_{ms(mach)}.csv",
             "output":       f"results/{output_folder}",
-            "map_tif":      ".",   # dummy — map_matching desativado
+            "map_tif":      MAP_TIF_RELATIVO if map_matching else ".",
         },
         "camera":          CAMERA,
-        "detector_params": {**det_params, **_MATCHFORMER_PARAMS},
-        "matcher":         {"nn_match_ratio": 0.9},
+        "detector_params": det_params,
+        "matcher":         {"nn_match_ratio": nn_ratio_para(detector, rota)},
         "display":         {"show_plot": False, "show_images": False, "print_console": True},
-        "map_matching":    {"enabled": False},
+        "map_matching":    dict(MAP_MATCHING_PARAMS) if map_matching else {"enabled": False},
     }
 
 
 def rodar_experimento(rota: str, mach: float, detector: str,
-                      device_tag, device: str) -> str:
+                      device_tag, device: str, map_matching: bool = False) -> str:
     """Roda um experimento. Retorna 'ok' ou 'error'."""
     output_folder = f"{detector}_{device_tag}" if device_tag else detector
+    if map_matching:
+        output_folder += "_MM"
     tag = f"{rota}/mach_{ms(mach)}/{output_folder}"
 
     print(f"\n{'='*60}")
@@ -222,7 +241,8 @@ def rodar_experimento(rota: str, mach: float, detector: str,
     print(f"{'='*60}")
 
     try:
-        cfg_raw = montar_cfg(rota, mach, detector, device, output_folder)
+        cfg_raw = montar_cfg(rota, mach, detector, device, output_folder,
+                             map_matching=map_matching)
         config  = montar_config(cfg_raw)
         OdometriaVisual(config).executar()
         print(f"[OK] {tag}")
@@ -233,17 +253,32 @@ def rodar_experimento(rota: str, mach: float, detector: str,
         return "error"
 
 
-def build_combinacoes(rotas, machs, detectors, no_cpu=False):
-    """Retorna lista de (rota, mach, detector, device_tag, device)."""
-    neural_runs = [r for r in NEURAL_RUNS if r[0] != "CPU"] if no_cpu else NEURAL_RUNS
+def build_combinacoes(rotas, machs, detectors, no_cpu=False, excluir=None,
+                      apenas_cpu=False):
+    """Retorna lista de (rota, mach, detector, device_tag, device).
+
+    `apenas_cpu` serve para emendar a segunda leva de um sweep partido em duas
+    (GPU primeiro, CPU depois) sem refazer o que ja rodou: refazer a parte GPU
+    nao seria so desperdicio de tempo, o SuperPoint GPU tem nao-determinismo
+    conhecido (ver CLAUDE.md raiz) e os numeros ja reportados poderiam mudar.
+    Detectores classicos ficam de fora, porque nao tem variante de device.
+    """
+    if apenas_cpu:
+        neural_runs = [r for r in NEURAL_RUNS if r[0] == "CPU"]
+    else:
+        neural_runs = [r for r in NEURAL_RUNS if r[0] != "CPU"] if no_cpu else NEURAL_RUNS
+    excluir = excluir or set()
     combos = []
     for rota in rotas:
         for mach in machs:
+            if f"{rota}/mach_{ms(mach)}" in excluir:
+                continue
             for detector in detectors:
                 if detector in NEURAL_DETECTORS:
-                    for device_tag, device in neural_runs:
+                    runs = neural_runs if detector in CPU_DETECTORS else GPU_ONLY_RUNS
+                    for device_tag, device in runs:
                         combos.append((rota, mach, detector, device_tag, device))
-                else:
+                elif not apenas_cpu:
                     combos.append((rota, mach, detector, None, "auto"))
     return combos
 
@@ -255,34 +290,67 @@ def build_combinacoes(rotas, machs, detectors, no_cpu=False):
 def parse_args():
     parser = argparse.ArgumentParser(description="Roda experimentos de odometria visual")
     parser.add_argument("--rota",     choices=ROTAS,     default=None)
-    parser.add_argument("--detector", choices=DETECTORS, default=None)
-    parser.add_argument("--mach",     type=float,        default=None,
-                        help="Rodar apenas este valor de mach (ex: 1.2)")
+    parser.add_argument("--detector", choices=DETECTORS, nargs="+", default=None,
+                        help="Um ou mais detectores (ex: --detector ORB AKAZE SIFT)")
+    parser.add_argument("--mach",     type=float,        nargs="+", default=None,
+                        help="Um ou mais valores de mach (ex: --mach 1.2 1.5)")
+    parser.add_argument("--apenas-cpu", action="store_true", dest="apenas_cpu",
+                        help="So as variantes CPU dos descritores neurais "
+                             "(2a leva de um sweep partido; nao refaz a parte GPU)")
     parser.add_argument("--no-cpu",   action="store_true",
                         help="Para descritores neurais, roda apenas GPU (ignora variante CPU)")
+    parser.add_argument("--excluir",  nargs="+", default=[],
+                        help="ROTA/mach_X a pular, ex.: --excluir URBANO/mach_1.2")
+    parser.add_argument("--map-matching", action="store_true", dest="map_matching",
+                        help="Ativa map matching (SUPERPOINT absoluto contra "
+                             "ROTA/map_esri.tif); sufixa a pasta de saída com _MM")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
 
-    rotas     = [args.rota]     if args.rota     else ROTAS
-    detectors = [args.detector] if args.detector else DETECTORS
-    machs     = [args.mach]     if args.mach     else MACHS
+    rotas     = [args.rota] if args.rota else ROTAS
+    detectors = args.detector if args.detector else DETECTORS
+    machs     = args.mach     if args.mach     else MACHS
 
-    combinacoes = build_combinacoes(rotas, machs, detectors, no_cpu=args.no_cpu)
-    print(f"Total de runs: {len(combinacoes)}")
+    combinacoes = build_combinacoes(rotas, machs, detectors, no_cpu=args.no_cpu,
+                                     excluir=set(args.excluir),
+                                     apenas_cpu=args.apenas_cpu)
+    total = len(combinacoes)
+    t0    = time.time()
+    print(f"Total de runs: {total}")
+    print(f"Inicio: {time.strftime('%Y-%m-%d %H:%M:%S')}")
 
     resultados = {"ok": [], "error": []}
 
-    for rota, mach, detector, device_tag, device in combinacoes:
-        status = rodar_experimento(rota, mach, detector, device_tag, device)
+    for i, (rota, mach, detector, device_tag, device) in enumerate(combinacoes, 1):
         label  = f"{rota}/mach_{ms(mach)}/{detector}{'_'+device_tag if device_tag else ''}"
+        if args.map_matching:
+            label += "_MM"
+
+        t_run = time.time()
+        # Progresso com ETA: o sweep completo passa de 10 h e roda destacado,
+        # entao o log precisa dizer sozinho onde esta sem ninguem calcular.
+        decorrido = t_run - t0
+        if i > 1:
+            eta = decorrido / (i - 1) * (total - i + 1)
+            eta_txt = f" | ETA {eta/3600:.1f} h"
+        else:
+            eta_txt = ""
+        print(f"\n[{i}/{total}] ({100*i/total:.0f}%) {label} "
+              f"| decorrido {decorrido/60:.1f} min{eta_txt}", flush=True)
+
+        status = rodar_experimento(rota, mach, detector, device_tag, device,
+                                   map_matching=args.map_matching)
         resultados[status].append(label)
+        print(f"[{i}/{total}] {status.upper()} {label} "
+              f"em {time.time()-t_run:.1f} s", flush=True)
 
     print(f"\n{'='*60}")
     print("RESUMO FINAL")
     print(f"{'='*60}")
+    print(f"Tempo total: {(time.time()-t0)/3600:.2f} h")
     print(f"OK:    {len(resultados['ok'])}")
     print(f"Erros: {len(resultados['error'])}")
 

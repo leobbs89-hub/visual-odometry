@@ -479,6 +479,11 @@ class OdometriaVisual(MapMatchingMixin):
         # 4. Yaw acumulado
         euler     = Rotation.from_matrix(R).as_euler('zyx', degrees=True)
         yaw_delta = euler[0]
+        # Guardado ANTES do filtro de qualidade: o estudo de limiar de guinada
+        # (rotas circulares) precisa saber o que o descritor estimou de fato,
+        # não o que sobrou depois de zerar. Sem isso, um frame filtrado e um
+        # frame com rotação genuinamente nula ficam indistinguíveis no CSV.
+        yaw_delta_bruto = yaw_delta
         inlier_ratio = n_inliers / n_matches if n_matches > 0 else 0
         # Métrica de qualidade do frame: para detectores neurais (que expõem
         # confiança por match) usa a confiança média dos inliers do RANSAC —
@@ -550,11 +555,19 @@ class OdometriaVisual(MapMatchingMixin):
                   f'{dist_real_atual:8.2f}\t{dist_est_atual:8.2f}\t'
                   f'{erro_acum:8.2f}\t\t{elapsed:.2f}\t\t{map_ok}')
 
+        # Variação de proa REAL do par (i, i+1), normalizada para (-180, 180].
+        _d = (float(self.yaw_real_list[i + 1]) - float(self.yaw_real_list[i]) + 180.0) % 360.0 - 180.0
+
         resultados_list.append({
             "IMG": i, "KPT1": kpt1, "KPT2": kpt2,
             "MATCHES": n_matches, "INLIERS": n_inliers,
             "DIST_REAL": dist_real_atual, "DIST_EST": dist_est_atual,
             "GPS_SEED": gps_seed_aplicada,
+            # Sinal: yaw_acumulado_est = (yaw_acumulado_est - yaw_delta), então
+            # a variação de proa estimada é -yaw_delta.
+            "YAW_EST": -yaw_delta_bruto,
+            "YAW_REAL": _d,
+            "YAW_FILTRADO": bool(yaw_delta == 0.0 and yaw_delta_bruto != 0.0),
             "ERRO_ACUM(m)": erro_acum, "TEMPO(s)": elapsed,
             "MAP_OK": map_ok,
         })

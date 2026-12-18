@@ -202,15 +202,60 @@ class SuperPointDetector(FeatureDetector):
                 "Funciona em CPU — GPU não é obrigatória."
             )
         self.device = device
+        params = dict(params)
+        # Opcional: parametros do LightGlue em detector_params.superpoint.lightglue.
+        # A OFAT v2 (2026-10-01) usa depth_confidence=-1 e width_confidence=-1
+        # (modo de maxima precisao do LightGlue): com ~5-6 mil pontos por imagem,
+        # a poda adaptativa + parada antecipada na GPU devolvia indices de match
+        # lixo (memoria nao inicializada) em ~7% dos pares. Ausente = padrao antigo.
+        lg_params = params.pop('lightglue', {})
+        # Protecao contra o casamento corrompido (2026-10-15): mesmo no modo completo,
+        # o LightGlue na GPU devolveu indices fora da lista de pontos em 2 de 4
+        # execucoes do estudo de altitude (1000 m, ~6-10 mil pontos), so quando rodava
+        # no mesmo processo depois de LoFTR/MatchFormer. Indice invalido -> refaz o par.
+        # `verificar_casamento` casa cada par duas vezes e so aceita resultados
+        # identicos, o que pega tambem o indice corrompido que cai DENTRO da lista.
+        self.verificar = bool(params.pop('verificar_casamento', False))
+        self.max_tentativas = 4
+        self.n_refeitos = 0
         self.det = SuperPoint(**params).eval().to(device)
-        self.mat = LightGlue(features='superpoint').eval().to(device)
+        self.mat = LightGlue(features='superpoint', **lg_params).eval().to(device)
         logger.info("SuperPoint + LightGlue [%s] prontos em [%s]", papel, device)
 
     def match(self, img1, img2, prev_state=None):
         t1 = _img_to_tensor(img1, self.device)
         t2 = _img_to_tensor(img2, self.device)
 
-        feats1, feats2, matches01 = match_pair(self.det, self.mat, t1, t2)
+        # inference_mode: o LightGlue nao desliga o autograd no casamento (so na
+        # extracao). Em CPU, sem flash-attention e sem poda, isso guardava as
+        # matrizes de atencao de todas as camadas (>20 GB com ~5 mil pontos).
+        # Nao altera nenhum calculo, so a memoria. Mesmo padrao do LoftrDetector.
+        def _valido(k1, k2, m):
+            return m.numel() == 0 or (int(m.min()) >= 0 and int(m[:, 0].max()) < len(k1)
+                                      and int(m[:, 1].max()) < len(k2))
+
+        for tentativa in range(self.max_tentativas):
+            # device=self.device: CAUSA RAIZ dos indices corrompidos (2026-10-15).
+            # Sem isso, match_pair copia o resultado para a CPU com
+            # batch_to_device(non_blocking=True): a copia GPU->CPU e assincrona e
+            # a funcao retorna antes de ela terminar, entao os indices lidos logo
+            # depois podiam ser lixo (4,9e18) ou restos da memoria anterior.
+            # Mantendo na GPU, os .cpu() abaixo sao bloqueantes e sincronizam.
+            with torch.inference_mode():
+                feats1, feats2, matches01 = match_pair(self.det, self.mat, t1, t2,
+                                                       device=self.device)
+                ok = _valido(feats1['keypoints'], feats2['keypoints'], matches01['matches'])
+                if ok and self.verificar:
+                    _, _, m_b = match_pair(self.det, self.mat, t1, t2, device=self.device)
+                    ok = torch.equal(matches01['matches'], m_b['matches'])
+            if ok:
+                break
+            self.n_refeitos += 1
+            logger.warning("SuperPoint/LightGlue: casamento corrompido, refazendo o par "
+                           "(tentativa %d de %d)", tentativa + 1, self.max_tentativas)
+        else:
+            raise RuntimeError(f"LightGlue devolveu casamento corrompido em "
+                               f"{self.max_tentativas} tentativas seguidas")
         kp1     = feats1['keypoints']
         kp2     = feats2['keypoints']
         matches = matches01['matches']
