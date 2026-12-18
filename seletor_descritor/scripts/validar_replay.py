@@ -1,4 +1,4 @@
-"""Confere que o replay offline reproduz o ERRO_ACUM gravado pelo pipeline e
+﻿"""Confere que o replay offline reproduz o ERRO_ACUM gravado pelo pipeline e
 consolida todos os pares em dados/pares.csv (par x descritor)."""
 import os
 import sys
@@ -27,8 +27,8 @@ for c in D.celulas():
     tudo.append(df)
 
 v = pd.DataFrame(linhas)
-v.to_csv(os.path.join(D.DADOS, "validacao_replay.csv"), index=False)
+v.to_csv(os.path.join(D.DADOS, f"validacao_replay{D.SUF}.csv"), index=False)
 print(v.groupby(v.celula.str.split("/").str[0]).dif.agg(["count", lambda s: s.abs().max()]))
 print("max |dif| (m):", v.dif.abs().max())
-pd.concat(tudo, ignore_index=True).to_csv(os.path.join(D.DADOS, "pares.csv"), index=False)
+pd.concat(tudo, ignore_index=True).to_csv(os.path.join(D.DADOS, f"pares{D.SUF}.csv"), index=False)
 print("pares.csv:", sum(len(t) for t in tudo), "linhas")

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Experimento v4: hibrido com mais descritores, leave-one-route-out.
 Agora com 56 sequencias (ALTITUDE do URBANO incluida).
 Saida: dados/v4_loro_celulas.csv, dados/v4_loro_resumo.csv
@@ -38,6 +38,18 @@ CENARIOS = {
         P4.Consenso("lgbm", AK, OR, SI), P4.Consenso("lgbm", OR, AK, SI),
     ]),
 }
+
+if D.POOL8:   # 8 descritores: so o cenario GPU, com ALIKED/DISK como barato ou alvo
+    AL, DI = "ALIKED_GPU", "DISK_GPU"
+    CENARIOS = {"GPU8": dict(sub=D.POOL, pols=lambda: [
+        P4.HibridoAlvo("lgbm", SP, SI), P4.HibridoAlvo("lgbm", SP, AL),
+        P4.HibridoAlvo("lgbm", SP, DI), P4.HibridoAlvo("lgbm", AL, SI),
+        P4.HibridoAlvo("lgbm", DI, SI), P4.HibridoAlvo("lgbm", AL, DI),
+        P4.HibridoAlvo("lgbm", SP, LO),
+        P4.HibridoMelhorAlvo("lgbm", SP, [SI, AL, DI]),
+        P4.Cascata3("lgbm", SP, AL, SI), P4.Cascata3("lgbm", AL, DI, SI),
+        P4.Consenso("lgbm", SP, AL, SI), P4.Consenso("lgbm", AL, SP, SI),
+    ])}
 
 
 def rodar(tr, te, cen):
@@ -80,9 +92,9 @@ def main():
                 r.update(cenario=nc, teste=teste)
             todas += L
     L = pd.DataFrame(todas)
-    L.to_csv(os.path.join(D.DADOS, "v4_loro_celulas.csv"), index=False)
+    L.to_csv(os.path.join(D.DADOS, f"v4_loro_celulas{D.SUF}.csv"), index=False)
     T = tabela(L)
-    T.to_csv(os.path.join(D.DADOS, "v4_loro_resumo.csv"), index=False)
+    T.to_csv(os.path.join(D.DADOS, f"v4_loro_resumo{D.SUF}.csv"), index=False)
     pd.set_option("display.width", 220)
     print(T.round(3).to_string(index=False))
 

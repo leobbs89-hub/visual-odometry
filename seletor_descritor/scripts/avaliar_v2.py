@@ -1,4 +1,4 @@
-"""
+﻿"""
 Experimento v2 (risco de falha), leave-one-route-out, dois cenarios de hardware:
   GPU: pool dos 6 descritores (neurais em GPU); barato = SuperPoint
   CPU: so ORB/AKAZE/SIFT (SuperPoint/LoFTR em CPU custam 6-7 s/quadro); barato = AKAZE
@@ -26,7 +26,7 @@ MODELOS = ["lgbm", "rf", "mlp"]
 
 
 def carregar():
-    P = pd.read_csv(os.path.join(D.DADOS, "pares.csv"))
+    P = pd.read_csv(os.path.join(D.DADOS, f"pares{D.SUF}.csv"))
     C = pd.read_csv(os.path.join(D.DADOS, "caracteristicas_pares.csv"))
     W = S.tabela_larga(P, C)
     W["ROTA"] = W.CELULA.map(S.rota_de)

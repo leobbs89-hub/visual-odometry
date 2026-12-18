@@ -225,8 +225,55 @@ Leitura:
   consenso SP+LoFTR fica perto (0,605%), mas custa 17% a mais que o SIFT.
 - **CPU:** nenhuma política bate o SIFT com custo menor. O AKAZE>SIFT economiza 15–22% do tempo
   com 7–10% a mais de erro médio (na versão de 40 sequências era 44% do tempo com 16% a mais).
-- **Descritores novos** (ALIKED e DISK com LightGlue) estão sendo integrados e rodados nas 56
-  sequências, para entrar no pool; resultado em seção própria quando terminar.
+- **Descritores novos:** ver 3.6.
+
+### 3.6 Descritores novos: ALIKED e DISK (com LightGlue)
+Rodados só no branch (`detectors.py::AlikedDetector/DiskDetector`, runner
+`scripts/rodar_aliked_disk.py`), com o mesmo protocolo dos neurais da dissertação: orçamento de
+10 000 pontos, LightGlue no modo completo, `inference_mode`, correção de cópia assíncrona,
+`yaw_filter` desligado, GPU. Os outros parâmetros ficaram no padrão da biblioteca (sem OFAT).
+Saída em `results/_seletor/{ALIKED_GPU,DISK_GPU}/`, fora dos resultados oficiais. Foram 116
+execuções sem erro (~112 min). Pares pulados (menos de 8 casamentos) só na sobreposição mais baixa
+(N9–N10); por isso uma sequência (SOBREP/URBANO/N10) sai da comparação com 8 descritores, que fica
+com **55 sequências**. Para entrar no pool: `SELETOR_POOL8=1` (arquivos com sufixo `_8`).
+
+Campanha principal (14 células), erro relativo final:
+
+| | SIFT | SuperPoint | ALIKED | DISK |
+|---|---|---|---|---|
+| mediana | **0,348%** | 0,760% | 0,463% | 0,529% |
+| pior | **0,70%** | 1,79% | 1,16% | 1,23% |
+| s/quadro (mediana, todas as seq.) | 0,684 | 0,224 | 0,322 | 0,648 |
+
+Nas 55 sequências (inclui sobreposição baixa e altitude), fixos: SIFT 0,603% de média,
+DISK 0,857%, ALIKED 1,082% (pior caso 14,6%, na sobreposição baixa). Os dois ficam entre o
+SuperPoint e o SIFT: o ALIKED custa ~1,4× o SuperPoint e erra menos que ele na campanha; o DISK
+custa quase o mesmo que o SIFT e é pior que ele.
+
+Híbridos com 8 descritores (GPU, 55 sequências):
+
+| | média | mediana | pior | custo rel. SIFT |
+|---|---|---|---|---|
+| oráculo (8 descritores) | 0,406 | 0,283 | 2,77 | 0,72 |
+| **H2 SP>SIFT [econômico]** | **0,553** | 0,479 | 3,01 | 1,07 |
+| **H2 SP>SIFT [precisão]** | 0,558 | **0,430** | 3,07 | 1,10 |
+| CONS SP+ALIKED>SIFT | 0,568 | 0,474 | 3,07 | 1,31 |
+| H2 DISK>SIFT | 0,596 | 0,468 | 2,99 | 1,05 |
+| SIFT fixo | 0,603 | 0,489 | 3,07 | 1,00 |
+| H2 ALIKED>SIFT [precisão] | 0,653 | 0,548 | 3,07 | 0,78 |
+| H_MELHOR SP>{SIFT,ALIKED,DISK} | 0,659 | 0,496 | 3,68 | 0,89 |
+| C3 SP>ALIKED>SIFT | 0,679 | 0,497 | 3,78 | 0,72 |
+| H2 SP>DISK | 0,789 | 0,483 | 6,25 | 0,86 |
+| H2 SP>ALIKED | 1,019 | 0,613 | 14,4 | 0,50 |
+
+- **Os descritores novos não mudam a conclusão.** O melhor continua sendo SP>SIFT, agora fechando
+  23–25% do intervalo até o oráculo na média, pelo custo do SIFT.
+- Como **alvo**, ALIKED e DISK falham nos mesmos pares de sobreposição baixa que o SuperPoint
+  (SP>ALIKED: pior caso 14%); o SIFT segue sendo o único alvo seguro.
+- Como **barato**, o ALIKED dá a melhor economia entre as opções que não colapsam: ALIKED>SIFT
+  custa 0,78× o SIFT com 8% a mais de erro médio. Não supera o SP>SIFT em precisão.
+- Ressalva: ALIKED e DISK estão com parâmetros padrão, sem a OFAT que os outros receberam; um
+  limiar de detecção ajustado pode melhorar os dois.
 
 ## 4. Ameaças à validade
 - Só duas cenas de treino. O leave-one-route-out é o teste mais duro possível, mas é uma amostra

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Carregamento dos resultados por par ja gravados pelo pipeline e "replay" da
 integracao da trajetoria.
 
@@ -30,8 +30,15 @@ FIGS = os.path.join(SELETOR, "figuras")
 MACHS = ["0.5", "0.8", "1.0", "1.2", "1.5", "1.8", "2.0"]
 # Pool de descritores do seletor: uma variante por algoritmo (neurais em GPU).
 POOL = ["ORB", "AKAZE", "SIFT", "SUPERPOINT_GPU", "LOFTR_GPU", "MATCHFORMER_GPU"]
+# 2026-12-18: ALIKED/DISK (+LightGlue), rodados so no branch, em results/_seletor/<tag>.
+# Entram no pool com SELETOR_POOL8=1; os arquivos de dados ganham o sufixo _8.
+NOVOS = ["ALIKED_GPU", "DISK_GPU"]
+POOL8 = os.environ.get("SELETOR_POOL8") == "1"
+if POOL8:
+    POOL = POOL + NOVOS
+SUF = "_8" if POOL8 else ""
 CURTO = {"ORB": "ORB", "AKAZE": "AKAZE", "SIFT": "SIFT", "SUPERPOINT_GPU": "SP",
-         "LOFTR_GPU": "LoFTR", "MATCHFORMER_GPU": "MF"}
+         "LOFTR_GPU": "LoFTR", "MATCHFORMER_GPU": "MF", "ALIKED_GPU": "ALIKED", "DISK_GPU": "DISK"}
 GEOD = Geod(ellps="WGS84")
 
 
@@ -81,7 +88,7 @@ def carregar_celula(c, pool=POOL):
     """DataFrame longo (par x descritor) de uma celula; None se faltar algum descritor."""
     dfs = []
     for tag in pool:
-        f = _csv_resultado(os.path.join(c["res"], tag))
+        f = _csv_resultado(os.path.join(c["res"], "_seletor" if tag in NOVOS else "", tag))
         if f is None:
             return None
         d = pd.read_csv(f)
