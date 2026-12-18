@@ -37,6 +37,15 @@ try:
 except ImportError:
     TORCH_AVAILABLE = False
 
+# ALIKED / DISK (mesmo pacote LightGlue; DISK usa kornia). Import separado para
+# nao derrubar o SuperPoint se um deles faltar.
+try:
+    from lightglue.aliked import ALIKED
+    from lightglue.disk import DISK
+    ALIKED_DISK_AVAILABLE = TORCH_AVAILABLE
+except ImportError:
+    ALIKED_DISK_AVAILABLE = False
+
 # LoFTR (via kornia)
 try:
     from kornia.feature import LoFTR
@@ -266,6 +275,81 @@ class SuperPointDetector(FeatureDetector):
         return MatchResult(pts1, pts2, len(kp1), len(kp2), len(matches), None, confidences)
 
 
+class _ExtratorLightGlueDetector(FeatureDetector):
+    """Extrator do pacote LightGlue + LightGlue, no mesmo protocolo do SuperPoint.
+
+    Subclasses definem `name`, `_extrator` (classe) e `_features` (nome do
+    LightGlue). Parametros em detector_params.<name.lower()>: os do extrator
+    (ex.: max_num_keypoints) + opcionais `lightglue` (dict) e
+    `verificar_casamento` (bool), com o mesmo significado do SuperPointDetector.
+    Casamento sob torch.inference_mode() e com device=self.device no match_pair
+    (copia GPU->CPU assincrona, ver SuperPointDetector).
+    """
+    _extrator = None
+    _features = None
+
+    def __init__(self, params, matcher_params, device, papel="odometria"):
+        if not ALIKED_DISK_AVAILABLE:
+            raise ImportError(f"{self.name} exige PyTorch + LightGlue (lightglue.aliked/disk) e kornia")
+        self.device = device
+        params = dict(params)
+        lg_params = params.pop('lightglue', {})
+        self.verificar = bool(params.pop('verificar_casamento', False))
+        self.max_tentativas = 4
+        self.n_refeitos = 0
+        self.det = self._extrator(**params).eval().to(device)
+        self.mat = LightGlue(features=self._features, **lg_params).eval().to(device)
+        logger.info("%s + LightGlue [%s] prontos em [%s] (params=%s, lightglue=%s)",
+                    self.name, papel, device, params, lg_params)
+
+    def match(self, img1, img2, prev_state=None):
+        t1 = _img_to_tensor(img1, self.device)
+        t2 = _img_to_tensor(img2, self.device)
+
+        def _valido(k1, k2, m):
+            return m.numel() == 0 or (int(m.min()) >= 0 and int(m[:, 0].max()) < len(k1)
+                                      and int(m[:, 1].max()) < len(k2))
+
+        for tentativa in range(self.max_tentativas):
+            with torch.inference_mode():
+                feats1, feats2, matches01 = match_pair(self.det, self.mat, t1, t2,
+                                                       device=self.device)
+                ok = _valido(feats1['keypoints'], feats2['keypoints'], matches01['matches'])
+                if ok and self.verificar:
+                    _, _, m_b = match_pair(self.det, self.mat, t1, t2, device=self.device)
+                    ok = torch.equal(matches01['matches'], m_b['matches'])
+            if ok:
+                break
+            self.n_refeitos += 1
+            logger.warning("%s/LightGlue: casamento corrompido, refazendo o par "
+                           "(tentativa %d de %d)", self.name, tentativa + 1, self.max_tentativas)
+        else:
+            raise RuntimeError(f"LightGlue ({self.name}) devolveu casamento corrompido em "
+                               f"{self.max_tentativas} tentativas seguidas")
+        kp1     = feats1['keypoints']
+        kp2     = feats2['keypoints']
+        matches = matches01['matches']
+
+        pts1 = kp1[matches[:, 0]].cpu().numpy()
+        pts2 = kp2[matches[:, 1]].cpu().numpy()
+        confidences = matches01['matching_scores0'][matches[:, 0]].cpu().numpy()
+        return MatchResult(pts1, pts2, len(kp1), len(kp2), len(matches), None, confidences)
+
+
+class AlikedDetector(_ExtratorLightGlueDetector):
+    """ALIKED (padrao aliked-n16) + LightGlue(features='aliked')."""
+    name = "ALIKED"
+    _extrator = ALIKED if ALIKED_DISK_AVAILABLE else None
+    _features = "aliked"
+
+
+class DiskDetector(_ExtratorLightGlueDetector):
+    """DISK (pesos 'depth', via kornia) + LightGlue(features='disk')."""
+    name = "DISK"
+    _extrator = DISK if ALIKED_DISK_AVAILABLE else None
+    _features = "disk"
+
+
 class LoftrDetector(FeatureDetector):
     name = "LOFTR"
 
@@ -400,6 +484,8 @@ _REGISTRY = {
     'AKAZE':       AkazeDetector,
     'SIFT':        SiftDetector,
     'SUPERPOINT':  SuperPointDetector,
+    'ALIKED':      AlikedDetector,
+    'DISK':        DiskDetector,
     'LOFTR':       LoftrDetector,
     'MATCHFORMER': MatchFormerDetector,
     'ROMA':        RomaDetector,
@@ -427,7 +513,7 @@ def criar_detector(tipo, detector_params, matcher_params, device, papel='odometr
     if cls is None:
         raise ValueError(
             f"Detector desconhecido: '{tipo}'. "
-            "Escolha: ORB | AKAZE | SIFT | SUPERPOINT | LOFTR | MATCHFORMER | ROMA"
+            "Escolha: ORB | AKAZE | SIFT | SUPERPOINT | ALIKED | DISK | LOFTR | MATCHFORMER | ROMA"
         )
 
     key = tipo.lower()
