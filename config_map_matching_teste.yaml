@@ -8,7 +8,7 @@ paths:
   map_tif:        "C:/Users/bbs_l/OneDrive/Leandro/ITA/MESTRADO/Tese/Imagens/Imagens INPE/SJC.tif"
   images:         "Resized"
   ground_truth:   "Coord-Heading-Elev_1500_0.5.csv"
-  output:         "C:/Users/bbs_l/OneDrive/Leandro/ITA/MESTRADO/CODIGOS/visual-odometry/results/map_matching_teste"
+  output:         "C:/Users/bbs_l/MESTRADO_REPOS/CODIGOS/visual-odometry/results/map_matching_teste"
 
 # --- Câmera ---
 camera:

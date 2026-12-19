@@ -34,7 +34,7 @@ import yaml
 # MatchFormer fica no repo principal, não no worktree. Injetar antes do import
 # de odometria_visual para que o `from model.matchformer import Matchformer`
 # dentro de odometria_visual.py encontre o pacote.
-_REPO_ROOT = r"C:\Users\bbs_l\OneDrive\Leandro\ITA\MESTRADO\CODIGOS\visual-odometry"
+_REPO_ROOT = r"C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry"
 _mf_path = os.path.join(_REPO_ROOT, "MatchFormer")
 if _mf_path not in sys.path:
     sys.path.insert(0, _mf_path)
