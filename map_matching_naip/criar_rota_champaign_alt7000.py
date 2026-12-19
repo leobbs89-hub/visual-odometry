@@ -1,4 +1,26 @@
 """
+!!! AVISO DE GEOMETRIA FISICAMENTE INVIAVEL (registrado em 2026-08-23) !!!
+
+Este script usa `radius = side_m * 0.10` — raio FIXO, independente da
+velocidade. Para CHAMPAIGN_ALT7000 (lado 2.2 km -> raio 220 m, Mach 1.0,
+altitude 7000 m) isso da aceleracao lateral de 443 m/s2, ou seja
+**45.2 g** — impossivel para qualquer aeronave.
+
+O dataset gerado por este script JA FOI CAPTURADO e seus resultados estao
+documentados; por isso o script nao foi alterado. Mas **nao regere rotas com
+ele sem antes dimensionar o raio pelo fator de carga**, como faz
+`Tese/rotas_quadradas/gerar_rotas_quadradas.py`:
+
+    a_lat = sqrt(n^2 - 1) * g
+    r     = v_max^2 / a_lat
+    lado  = 2*r + reta_entre_curvas
+
+Ver "Raio dimensionado por fator de carga" no CLAUDE.md raiz. A geometria de
+raio fixo produzia colapsos de rastreamento em alta velocidade que se
+revelaram ARTEFATO da rota, e nao propriedade dos descritores.
+"""
+
+"""
 Geração da rota quadrada CHAMPAIGN_ALT7000 (teste de Map Matching com mapa
 base Landsat, simulando uma rota de altitude ainda maior que CHAMPAIGN_ALT3500).
 

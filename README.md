@@ -208,6 +208,14 @@ Parâmetros principais no topo do arquivo:
 | `MACH` | Número de Mach | 2.0 |
 | `FPS` | Amostras por segundo no CSV | 1 |
 | `SQUARE_SIDE_KM` | Lado do quadrado em km | 10 |
+
+> ⚠️ **`criar_rota_quadrado.py` gera geometria fisicamente inviável.** O raio de
+> curva é fixo em 10 % do lado, independente da velocidade: com lado de 10 km e
+> Mach 2.0 isso exige **55,2 g**. O script foi mantido porque os datasets que ele
+> gerou já estão capturados, mas o gerador vigente das rotas da dissertação é
+> `Tese/rotas_quadradas/gerar_rotas_quadradas.py`, que **deriva** o raio de um
+> limite de fator de carga (`r = v_max² / (sqrt(n²-1)·g)`). Ver o aviso no topo do
+> próprio arquivo e a seção "Raio dimensionado por fator de carga" no `CLAUDE.md` raiz.
 | `SQUARE_INITIAL_HEADING` | Proa inicial em graus (0=Norte) | 0 |
 | `SQUARE_TURN_DIRECTION` | +1 = curvas à direita, -1 = esquerda | 1 |
 
@@ -221,13 +229,13 @@ Os frames são gravados manualmente pelo Movie Maker do Google Earth Pro a parti
 introduz erro sistemático de georreferência de centenas de metros, invisível nas
 métricas usuais:
 
-**1. O recorte tem de ser centrado no nadir.** O viewport gravado é 640×700 e o ponto
-principal (a coordenada do CSV, com `tilt=0`) fica na linha 350 — o centro do viewport,
-não o centro de um corte pelo topo. Duas faixas de legenda ocupam as linhas 641–653
-(atribuição) e 681–692 (marca d'água), o que limita o recorte centrado a 582 px de lado;
-usamos **576** (maior múltiplo de 32 que cabe, exigência de divisibilidade por 8 do
-LoFTR/MatchFormer). `utils.recortar_frame_google_earth()` faz isso e levanta `ValueError`
-se o frame não tiver as dimensões esperadas.
+**1. O recorte tem de ser centrado no nadir.** O viewport gravado é 640×800 e o ponto
+principal (a coordenada do CSV, com `tilt=0`) fica na linha 400 — o centro do viewport,
+não o centro de um corte pelo topo. Duas faixas de legenda ocupam as linhas 742–753
+(atribuição) e 782–792 (marca d'água), o que limita o recorte centrado a lado maior;
+usamos **640** (== largura bruta, sem corte horizontal, e múltiplo de 32, exigência de
+divisibilidade por 8 do LoFTR/MatchFormer). `utils.recortar_frame_google_earth()` faz isso
+e levanta `ValueError` se o frame não tiver as dimensões esperadas.
 
 `fx` **não** depende do recorte (554,2563 px, propriedade da renderização); o que muda é
 o FOV coberto pelos pixels restantes. Use `utils.camera_do_recorte()` para obter o bloco
@@ -242,7 +250,8 @@ completa: o voo tem de começar em `t=0`.
 
 > **Ao mudar a resolução de captura, remeça.** As constantes em `utils.py`
 > (`FRAME_BRUTO_GE`, `LEGENDA_TOPO_Y`, `FRAME_RECORTE_PX`, `GE_PRIMEIRO_FRAME_VALIDO`)
-> foram medidas na janela 640×700. Os scripts em `map_matching_naip/` fazem essa medição
+> foram medidas na janela 640×800 (atualizada 2026-08-04, era 640×700). Os scripts em
+> `map_matching_naip/` fazem essa medição
 > a partir de poucos frames de teste, correlacionando contra um mapa base georreferenciado:
 > `identificar_linha_do_frame.py` (a qual linha do CSV cada bruto corresponde),
 > `varredura_lag_captura.py` (lag em frames) e `comparar_fontes_satelite.py`

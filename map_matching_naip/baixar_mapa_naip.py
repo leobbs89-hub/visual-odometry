@@ -148,25 +148,41 @@ def baixar_cena(item, pasta_cache):
     com requests evita esse caminho de código problemático).
     """
     import requests
+    import planetary_computer
 
-    href = item.assets["image"].href
     destino = pasta_cache / f"{item.id}.tif"
     if destino.exists() and destino.stat().st_size > 0:
         print(f"[info] {item.id}.tif já baixado, reaproveitando.")
         return destino
 
+    # Re-assina na hora do download (não reaproveita o link assinado em lote
+    # no início da busca STAC): o SAS token expira em ~45-60min de uso
+    # contínuo, então cenas no fim de uma lista longa (>1h de download)
+    # recebem um 403 com o link assinado no início. Reassinar aqui garante
+    # um token fresco por cena, independente de quanto tempo a busca faz.
+    href = planetary_computer.sign(item.assets["image"].href)
+
     print(f"[info] Baixando {item.id}...")
-    with requests.get(href, stream=True, timeout=300) as r:
-        r.raise_for_status()
-        total = int(r.headers.get("content-length", 0))
-        baixado = 0
-        with open(destino, "wb") as f:
-            for chunk in r.iter_content(chunk_size=1024 * 1024):
-                f.write(chunk)
-                baixado += len(chunk)
-                if total:
-                    print(f"\r        {baixado / 1e6:.0f}/{total / 1e6:.0f} MB", end="", flush=True)
-        print()
+    tmp = destino.with_suffix(".tif.part")
+    try:
+        with requests.get(href, stream=True, timeout=300) as r:
+            r.raise_for_status()
+            total = int(r.headers.get("content-length", 0))
+            baixado = 0
+            with open(tmp, "wb") as f:
+                for chunk in r.iter_content(chunk_size=1024 * 1024):
+                    f.write(chunk)
+                    baixado += len(chunk)
+                    if total:
+                        print(f"\r        {baixado / 1e6:.0f}/{total / 1e6:.0f} MB", end="", flush=True)
+            print()
+        tmp.rename(destino)
+    except Exception:
+        # Não deixa arquivo parcial pra trás -- o check `size > 0` acima
+        # trataria um .tif truncado como "já baixado" numa reexecução.
+        if tmp.exists():
+            tmp.unlink()
+        raise
     return destino
 
 

@@ -9,7 +9,7 @@
 paths:
   # Apontando para o teste de Map Matching com mapa base NAIP (rota CHAMPAIGN).
   # Scripts de geração/download ficam em map_matching_naip/ (ver README lá).
-  base_path: "C:/Users/bbs_l/OneDrive/Leandro/ITA/MESTRADO/Tese/rotas_quadradas/CHAMPAIGN/mach_1.0"
+  base_path: "C:/Users/bbs_l/OneDrive/Leandro/ITA/MESTRADO/Tese/rotas_quadradas/URBANO/mach_1.0"
   map_tif:        "../map_v2.vrt"                       # VRT c/ margem 2000m (era 800m em map.vrt — insuficiente p/ roi_margin_factor atual, causava "ROI ultrapassa os limites do GeoTIFF"); ver map_matching_naip/baixar_mapa_naip.py
   images:         "frames/Resized"
   ground_truth:   "Coord-Heading-Elev_1500_1.0.csv"
@@ -20,22 +20,22 @@ paths:
 # fx, fy, cx, cy são calculados automaticamente a partir destes valores.
 #
 # Os valores abaixo descrevem o RECORTE salvo em Resized/, não o viewport
-# bruto do Google Earth. O viewport gravado é 640x700 com FOV horizontal de
-# 60 graus, o que dá fx = 640/2/tan(30) = 554,2563 px. A partir de 2026-08-03
-# o recorte passou a ser 576x576 CENTRADO NO NADIR (antes era 640x640 cortando
-# o rodapé, o que deixava o ponto principal 30 px fora do centro — ver
-# utils.recortar_frame_google_earth e
-# Tese/investigacao_offset_google_earth_causa_raiz.md).
+# bruto do Google Earth. O viewport gravado é 640x800 (alargado de 640x700
+# em 2026-08-04) com FOV horizontal de 60 graus, o que dá
+# fx = 640/2/tan(30) = 554,2563 px. O recorte é 640x640 CENTRADO NO NADIR
+# (linha 400 da janela 800) — ver utils.recortar_frame_google_earth e
+# Tese/investigacao_offset_google_earth_causa_raiz.md.
 #
 # fx NÃO muda com o recorte (é propriedade da renderização, não do corte);
-# quem muda é o FOV coberto pelos pixels que sobraram:
-#   h_fov = v_fov = 2*atan((576/2)/554,2563) = 54,914152 graus
+# como o recorte 640 usa a largura bruta inteira (sem corte horizontal), o
+# FOV coberto é o próprio FOV do viewport:
+#   h_fov = v_fov = 2*atan((640/2)/554,2563) = 60,000000 graus
 # Recalcular estes dois valores se FRAME_RECORTE_PX mudar em utils.py.
 camera:
-  width:  576
-  height: 576
-  h_fov:  54.914152   # horizontal field of view (graus)
-  v_fov:  54.914152   # vertical field of view (graus)
+  width:  640
+  height: 640
+  h_fov:  60.0   # horizontal field of view (graus)
+  v_fov:  60.0   # vertical field of view (graus)
 
 # --- Detector ---
 # Opções: ORB | AKAZE | SIFT | SUPERPOINT | LOFTR | MATCHFORMER | ROMA
@@ -127,7 +127,7 @@ matcher:
 
 # --- Map Matching ---
 map_matching:
-  enabled:   true
+  enabled:   false
 
   # Detector do módulo de localização absoluta (independente da odometria)
   # Opções: ORB | AKAZE | SUPERPOINT | LOFTR | MATCHFORMER | ROMA
@@ -218,7 +218,7 @@ pipeline:
 # --- Visualização e Logs ---
 display:
   show_plot:          true   # gráfico de trajetória em tempo real (desligado temporariamente p/ verificação headless — travava em GUI, ver conversa 2026-07-11)
-  show_images:        false   # janela com correspondências entre frames
+  show_images:        true   # janela com correspondências entre frames
   print_console:      true    # imprime os resultados frame a frame no console
-  show_map_matching:  true   # janela OpenCV com correspondências do map matching (idem)
-  debug_map_matching: true   # pausa em cada frame e exibe imagens do map matching
+  show_map_matching:  false   # janela OpenCV com correspondências do map matching (idem)
+  debug_map_matching: false   # pausa em cada frame e exibe imagens do map matching

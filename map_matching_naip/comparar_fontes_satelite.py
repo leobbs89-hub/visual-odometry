@@ -56,9 +56,10 @@ try:
 except Exception:
     pass
 
-# Frames brutos do Google Earth: 700 linhas x 640 colunas; o nadir (centro
-# óptico do viewport, com tilt=0) fica na linha 350.
-RAW_H, RAW_W = 700, 640
+# Frames brutos do Google Earth: 800 linhas x 640 colunas (janela alargada
+# em 2026-08-04, era 700x640); o nadir (centro óptico do viewport, com
+# tilt=0) fica na linha 400.
+RAW_H, RAW_W = 800, 640
 
 
 def _parse_fonte(s):

@@ -1,26 +1,65 @@
 """
-Geração da rota quadrada CHAMPAIGN_GRANDE (teste de Map Matching com ROI
-maior) -- variante de criar_rota_champaign.py com lado ~3x maior, pra dar
-mais espaço ao módulo de map matching se recuperar de deriva de
-dead-reckoning entre correções (ver achado "Com MM pior que Sem MM" na rota
-original de 8.8km, documentado em CLAUDE.md desta pasta).
+!!! AVISO DE GEOMETRIA FISICAMENTE INVIAVEL (registrado em 2026-08-23) !!!
+
+Este script usa `radius = side_m * 0.10` — raio FIXO, independente da
+velocidade. Para CHAMPAIGN_GRANDE (lado 10.0 km -> raio 1000 m, Mach 1.0,
+altitude 1500 m) isso da aceleracao lateral de 112 m/s2, ou seja
+**11.5 g** — impossivel para qualquer aeronave.
+
+O dataset gerado por este script JA FOI CAPTURADO e seus resultados estao
+documentados; por isso o script nao foi alterado. Mas **nao regere rotas com
+ele sem antes dimensionar o raio pelo fator de carga**, como faz
+`Tese/rotas_quadradas/gerar_rotas_quadradas.py`:
+
+    a_lat = sqrt(n^2 - 1) * g
+    r     = v_max^2 / a_lat
+    lado  = 2*r + reta_entre_curvas
+
+Ver "Raio dimensionado por fator de carga" no CLAUDE.md raiz. A geometria de
+raio fixo produzia colapsos de rastreamento em alta velocidade que se
+revelaram ARTEFATO da rota, e nao propriedade dos descritores.
+"""
+
+"""
+Geração da rota quadrada CHAMPAIGN_GRANDE -- variante de criar_rota_champaign.py
+com lado 10km (igual FLORESTA/URBANO), pra corrigir curvas fechadas demais.
+
+Histórico do lado: originalmente 6km (~3x a rota original de 2.2km), motivado
+por dar mais espaço ao módulo de map matching se recuperar de deriva entre
+correções (achado "Com MM pior que Sem MM" documentado em CLAUDE.md desta
+pasta). Alterado para 10km em 2026-08-04 por um motivo diferente e mais
+fundamental: o raio de curva é 10% do lado (generate_square_route), e o arco
+de 90° é percorrido em arc_len/speed_ms segundos. Na rota original (2.2km,
+raio 220m) isso dá ~1s -- a curva inteira cabe em 1-2 frames capturados a
+1 Hz, com mudança de proa de até 84° num único passo. Testado em CHAMPAIGN/
+mach_1.0: SuperPoint+LightGlue colapsa nesses frames (8-18 inliers, erro
+final >5000m) mesmo depois de um OFAT de detection_threshold/nms_radius;
+AKAZE tolera por ter 3-5x mais keypoints brutos. Com 6km isso já melhorava
+para ~2.8s (~3 frames), mas ainda aquém do que FLORESTA/URBANO usam (raio
+1000m -> ~4.7s -> ~5 frames, medido diretamente no CSV de FLORESTA/mach_1.0).
+10km iguala essa folga.
 
 Mesmo local (borda de Champaign-Urbana, IL), mesma altitude/câmera/mach --
-só o lado do quadrado muda. Cobertura NAIP da bbox maior + margem já checada
-com verificar_cobertura_naip.py (lado 6km, margem 4000m -> 9 cenas, todas do
-mesmo ano 2023, 0.3m/px, sem gap espacial).
+só o lado do quadrado muda. A cobertura NAIP/ESRI para a bbox de 10km ainda
+não foi checada (a verificação antiga era para 6km) -- rodar
+verificar_cobertura_naip.py e/ou baixar_mapa_esri.py com margem generosa
+antes do teste de map matching, depois que a rota for voada.
 
 Saída em pasta separada (CHAMPAIGN_GRANDE) para não sobrescrever a rota de
-8.8km já validada em CHAMPAIGN/.
+8.8km já validada em CHAMPAIGN/. A captura antiga de 6km (640x700, pré-fix de
+georreferência) foi arquivada em mach_1.0/_obsoleto_6km_640x700/.
 
 Fluxo (mesmo processo manual de criar_rota_champaign.py):
-    1. Rodar este script -> gera CSV + KML em mach_X/.
-    2. Abrir KML_tour_*.kml no Google Earth Pro, gravar o voo (frames em
-       mach_X/frames/). Rota ~3x maior -> proporcionalmente mais frames
-       (mesmo FPS=1) -> captura manual mais longa que a rota original.
+    1. Rodar este script -> gera CSV + KML em mach_X/ (já feito em 2026-08-04).
+    2. Abrir KML_tour_*.kml no Google Earth Pro, gravar o voo em janela
+       640x800 (mesma convenção do resto do dataset — ver CLAUDE.md raiz),
+       salvar os frames em mach_X/frames/. Rota ~4.5x maior que a original ->
+       proporcionalmente mais frames (mesmo FPS=1) -> captura manual mais
+       longa (116 waypoints, ~114 frames esperados).
     3. Rodar este script de novo para gerar mach_X/frames/Resized/.
-    4. Baixar o mapa base NAIP com baixar_mapa_naip.py --margem-m 4000
-       (mapa bem maior que o da rota original -- checar espaço em disco).
+    4. Baixar um mapa base (ESRI recomendado, baixar_mapa_esri.py) cobrindo a
+       bbox de 10km + margem generosa (ver Fase 6/7 do reprocessamento
+       640x800 para o padrão de margem usado, >=3000m).
 """
 
 import os
@@ -65,7 +104,18 @@ OUTPUT_DIR = ROUTE_DIR
 # ==========================================
 SQUARE_START           = (-88.190, 40.085)  # mesmo ponto de partida da rota original
 SQUARE_INITIAL_HEADING = 0
-SQUARE_SIDE_KM         = 6.0    # lado maior -> perimetro ~24km (vs 8.8km da rota original)
+# 10.0 (era 6.0) — igual ao lado de FLORESTA/URBANO. Motivo (2026-08-04): o raio de
+# curva é 10% do lado (generate_square_route), e o arco de 90° é percorrido em
+# arc_len/speed_ms segundos. Com 2.2km (rota original) isso dá ~1s (raio 220m) —
+# a curva inteira cabe em 1-2 frames capturados a 1 Hz, mudança de proa de até 84°
+# em um único passo. SuperPoint+LightGlue colapsa nesses frames (poucos matches,
+# 8-18 inliers) mesmo após OFAT de detection_threshold/nms_radius — AKAZE tolera
+# por ter 3-5x mais keypoints brutos. Com 6km (SQUARE_SIDE_KM anterior) o arco já
+# melhora para ~2.8s (~3 frames), mas ainda aquém do que FLORESTA/URBANO usam
+# (raio 1000m -> ~4.7s -> ~5 frames, medido diretamente no CSV de FLORESTA/mach_1.0).
+# 10km iguala essa folga. Ver Tese/rotas_quadradas/CHAMPAIGN/ e
+# map_matching_naip/CLAUDE.md para o histórico do colapso do SuperPoint em CHAMPAIGN.
+SQUARE_SIDE_KM         = 10.0
 SQUARE_TURN_DIRECTION  = 1
 SQUARE_N_CURVE_POINTS  = 30
 

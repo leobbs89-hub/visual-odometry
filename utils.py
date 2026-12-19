@@ -10,28 +10,29 @@ from pyproj import Geod
 # ==========================================================================
 # RECORTE DOS FRAMES GRAVADOS NO GOOGLE EARTH
 # ==========================================================================
-# Constantes medidas empiricamente (2026-08-03) — ver
-# Tese/investigacao_offset_google_earth_causa_raiz.md
+# Constantes medidas empiricamente (2026-08-04, recaptura em janela 640x800) —
+# ver Tese/investigacao_offset_google_earth_causa_raiz.md
 
 #: Dimensões (altura, largura) do PNG bruto gravado no Google Earth Pro.
-#: Conferido em FLORESTA, URBANO, CHAMPAIGN e CHAMPAIGN_ALT3500 — todas 700x640.
-FRAME_BRUTO_GE = (700, 640)
+#: Janela do Movie Maker alargada de 640x700 para 640x800 em 2026-08-04
+#: justamente para caber um recorte 640x640 sem tocar a legenda. Conferido
+#: em FLORESTA, URBANO, CHAMPAIGN e CHAMPAIGN_ALT3500 — todas 800x640.
+FRAME_BRUTO_GE = (800, 640)
 
 #: Primeira linha ocupada por legenda sobreposta. Há DUAS faixas de overlay,
-#: medidas por realce do piso mínimo sobre 116 frames de FLORESTA e URBANO
-#: (as duas rotas concordam linha a linha):
-#:   - atribuição ("Image (c) 2026 Airbus"): linhas 641..653, colunas 259..628
-#:   - marca d'água "Google Earth":          linhas 681..692, colunas 540..628
-#: Acima da linha 641 o realce máximo é ~25 (ruído de terreno); dentro das
-#: faixas passa de 240. Logo a última linha de imagem limpa é a 640.
-LEGENDA_TOPO_Y = 641
+#: medidas por realce do piso mínimo na captura 640x800:
+#:   - atribuição ("Image (c) 2026 Airbus"): linhas 742..753
+#:   - marca d'água "Google Earth":          linhas 782..792
+#: Acima da linha 742 o realce máximo é ~50 (ruído de terreno); dentro das
+#: faixas passa de 240. Logo a última linha de imagem limpa é a 741.
+LEGENDA_TOPO_Y = 741
 
-#: Lado do recorte quadrado. 576 é o maior múltiplo de 32 que cabe centrado
-#: no nadir sem tocar a legenda (o teto absoluto seria 582). Múltiplo de 32
-#: importa: LoFTR/MatchFormer exigem dimensões divisíveis por 8, e o 640
-#: anterior também era múltiplo de 32 — manter a propriedade evita padding
-#: interno inesperado nos detectores neurais.
-FRAME_RECORTE_PX = 576
+#: Lado do recorte quadrado. Com a janela 640x800 e nadir na linha 400, um
+#: recorte centrado de 640 vai das linhas 80 a 719 — 21 linhas de margem até
+#: a legenda (LEGENDA_TOPO_Y=741). 640 é múltiplo de 32 (LoFTR/MatchFormer
+#: exigem dimensões divisíveis por 8), e igual à largura bruta: nenhum corte
+#: horizontal, só vertical.
+FRAME_RECORTE_PX = 640
 
 #: FOV horizontal do viewport BRUTO do Google Earth (os 640 px de largura).
 #: Validado indiretamente: como DIST_EST é proporcional a 1/fx, a razão
@@ -58,8 +59,10 @@ GE_VIEWPORT_H_FOV_DEG = 60.0
 #: utilizável (a de t=0 tem, mas emendaria um passo de 2 s com a de t=2), então
 #: o dataset começa em t=2 — ver recortar_para_dataset().
 #:
-#: ATENÇÃO: isto foi medido na captura 640×700. Ao mudar a janela do Movie
-#: Maker, REMEÇA com identificar_linha_do_frame.py em vez de assumir que
+#: Medido originalmente na captura 640×700; reconfirmado na recaptura
+#: 640×800 de 2026-08-04 (frames -000000/-000001 continuam byte-idênticos
+#: em FLORESTA, URBANO e CHAMPAIGN). Se a janela do Movie Maker mudar de
+#: novo, REMEÇA com identificar_linha_do_frame.py em vez de assumir que
 #: continua 2.
 GE_PRIMEIRO_FRAME_VALIDO = 2
 
@@ -106,32 +109,33 @@ def recortar_frame_google_earth(img, lado=FRAME_RECORTE_PX):
     """
     Recorta o frame bruto do Google Earth num quadrado CENTRADO NO NADIR.
 
-    Por que não basta cortar o rodapé (`img[:640, :]`, como era feito antes):
-    o viewport gravado tem 700 linhas e o `<Camera>` do KML, com `tilt=0`,
-    põe o nadir — o ponto que corresponde à coordenada do CSV de ground
-    truth — no centro do viewport, isto é, na linha 350. Cortar as 60
-    linhas de baixo mantém esse nadir na linha 350 de um frame de 640
-    linhas, cujo centro é a 320: o pipeline inteiro (cx/cy do
+    Por que não basta cortar o rodapé (`img[:640, :]`, como era feito na
+    captura antiga 640x700): o `<Camera>` do KML, com `tilt=0`, põe o nadir
+    — o ponto que corresponde à coordenada do CSV de ground truth — no
+    centro do viewport gravado. Cortar só o rodapé desloca esse nadir do
+    centro do recorte final, deixando o pipeline inteiro (cx/cy do
     `recoverPose`, centro da homografia em `_estimar_posicao_pela_homografia`,
-    centragem do patch em `_preparar_patch_satelital`) passa a assumir um
-    ponto principal 30 px deslocado AO LONGO DA PROA. Medido: 67,7 m de erro
-    a 1500 m de altitude e 174,8 m a 3500 m (previsto 68,7 e 177,0), somando
-    com o lag de captura para explicar o offset de ~430 m que a campanha de
-    map matching não conseguia mover.
+    centragem do patch em `_preparar_patch_satelital`) assumir um ponto
+    principal deslocado AO LONGO DA PROA. Na captura 640x700 isso media
+    67,7 m de erro a 1500 m de altitude e 174,8 m a 3500 m, somando com o
+    lag de captura para explicar o offset de ~430 m que a campanha de map
+    matching não conseguia mover.
 
-    O recorte centrado resolve isso mantendo cx = largura/2 e cy = altura/2
-    válidos, sem espalhar um ponto principal deslocado pelo código.
+    A janela foi alargada para 640x800 (2026-08-04) justamente para que um
+    recorte centrado no nadir (linha 400) coubesse sem tocar a legenda —
+    mantendo cx = largura/2 e cy = altura/2 válidos, sem espalhar um ponto
+    principal deslocado pelo código.
 
-    O corte também precisa continuar excluindo as legendas sobrepostas (a
-    razão original do `img[:640, :]`), que atrapalhariam as correspondências
-    da odometria por serem features fixas na imagem, sem paralaxe. Ver
-    LEGENDA_TOPO_Y para as duas faixas medidas. Com lado=576 o recorte vai
-    até a linha 637, deixando 3 linhas de margem para a primeira legenda.
+    O corte também precisa continuar excluindo as legendas sobrepostas, que
+    atrapalhariam as correspondências da odometria por serem features fixas
+    na imagem, sem paralaxe. Ver LEGENDA_TOPO_Y para as duas faixas medidas.
+    Com lado=640 o recorte vai das linhas 80 a 719, deixando 21 linhas de
+    margem até a primeira legenda (741).
 
     Parâmetros
     ----------
     img : np.ndarray
-        Frame bruto lido do PNG do Google Earth (700x640).
+        Frame bruto lido do PNG do Google Earth (800x640).
     lado : int
         Lado do recorte quadrado.
 
@@ -304,7 +308,15 @@ def interpolar_waypoints(waypoints, speed_ms, fps=1, altitude=1500):
             proas.append(wp1["heading"])
         else:
             dist = frac * speed_ms * seg_dur
-            az   = wp0["heading"] - 360.0 * (wp0["heading"] > 180.0)
+            # Azimute de SAÍDA de wp0 (wp0 -> wp1), não o de chegada.
+            # `generate_square_route` sobrescreve wp["heading"] com o azimute
+            # da corda wp[i-1] -> wp[i] (de CHEGADA). Usá-lo para avançar a
+            # partir de wp0 põe a amostra fora da corda: medido na geometria
+            # de raio 9315 m, a trajetória do CSV chega a se afastar 31 m da
+            # polilinha de waypoints nas retas de 23,6 km — ~12 px de GSD em
+            # FLORESTA. Com o azimute certo, cai para 0,19 m.
+            az, _, _ = g.inv(wp0["longitude"], wp0["latitude"],
+                             wp1["longitude"], wp1["latitude"])
             elo, ela, _ = g.fwd(wp0["longitude"], wp0["latitude"], az, dist)
             dh = wp1["heading"] - wp0["heading"]
             if dh >  180: dh -= 360

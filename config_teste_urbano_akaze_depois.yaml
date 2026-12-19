@@ -1,0 +1,51 @@
+# Config descartável — par DEPOIS do config_teste_urbano_akaze_antes.yaml
+# (first_step_gps_seed: true), pra diff controlado dentro da mesma sessão
+# (evita contaminação por não-determinismo do AKAZE entre execuções
+# separadas por dias, já observado ao comparar contra o CSV oficial antigo).
+
+paths:
+  base_path: "C:/Users/bbs_l/OneDrive/Leandro/ITA/MESTRADO/Tese/rotas_quadradas/URBANO/mach_0.5"
+  images:       "frames/Resized"
+  ground_truth: "Coord-Heading-Elev_1500_0.5.csv"
+  map_tif:      "."
+  output:       "results/_teste_antes_fix_yaw/AKAZE_depois"
+
+camera:
+  width:  640
+  height: 640
+  h_fov:  60
+  v_fov:  60
+
+detector: AKAZE
+device: auto
+
+detector_params:
+  akaze:
+    descriptor_type:     MLDB
+    descriptor_size:     0
+    descriptor_channels: 3
+    threshold:           0.0001
+    nOctaves:            2
+    nOctaveLayers:       6
+    diffusivity:         PM_G1
+
+matcher:
+  nn_match_ratio: 0.9
+
+map_matching:
+  enabled: false
+
+pipeline:
+  yaw_filter:
+    max_initial_frames:  2
+    max_initial_yaw_deg: 45
+    min_inlier_ratio:    0.10
+    min_confidence:      0.20
+  first_step_gps_seed: true
+
+display:
+  show_plot:          false
+  show_images:        false
+  print_console:      true
+  show_map_matching:  false
+  debug_map_matching: false
