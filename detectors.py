@@ -88,6 +88,17 @@ class MatchResult:
     confidences: "np.ndarray | None" = None  # confiança por match (alinhada a pts1/pts2) — só detectores neurais
 
 
+def _filtrar_razao(pares, razao):
+    """Teste de razão de Lowe sobre a saída de knnMatch(k=2).
+
+    Com um único ponto no segundo quadro (ex.: lavoura lisa), knnMatch devolve só
+    um vizinho e não há razão a testar: a correspondência é descartada e o par
+    segue para a regra de "poucas correspondências" em vez de parar a execução.
+    """
+    return [p[0] for p in pares
+            if len(p) == 2 and p[0].distance < razao * p[1].distance]
+
+
 class FeatureDetector:
     """Interface comum para os detectores/matchers de features."""
     name: str
@@ -122,8 +133,7 @@ class OrbDetector(FeatureDetector):
                 0, curr_state,
             )
 
-        good = [m for m, n in self.mat.knnMatch(des1, des2, k=2)
-                if m.distance < self.nn_match_ratio * n.distance]
+        good = _filtrar_razao(self.mat.knnMatch(des1, des2, k=2), self.nn_match_ratio)
 
         pts1 = np.float32([kp1[m.queryIdx].pt for m in good])
         pts2 = np.float32([kp2[m.trainIdx].pt for m in good])
@@ -152,8 +162,7 @@ class AkazeDetector(FeatureDetector):
                 0, curr_state,
             )
 
-        good = [m for m, n in self.mat.knnMatch(des1, des2, k=2)
-                if m.distance < self.nn_match_ratio * n.distance]
+        good = _filtrar_razao(self.mat.knnMatch(des1, des2, k=2), self.nn_match_ratio)
 
         pts1 = np.float32([kp1[m.queryIdx].pt for m in good])
         pts2 = np.float32([kp2[m.trainIdx].pt for m in good])
@@ -182,8 +191,7 @@ class SiftDetector(FeatureDetector):
                 0, curr_state,
             )
 
-        good = [m for m, n in self.mat.knnMatch(des1, des2, k=2)
-                if m.distance < self.nn_match_ratio * n.distance]
+        good = _filtrar_razao(self.mat.knnMatch(des1, des2, k=2), self.nn_match_ratio)
 
         pts1 = np.float32([kp1[m.queryIdx].pt for m in good])
         pts2 = np.float32([kp2[m.trainIdx].pt for m in good])
