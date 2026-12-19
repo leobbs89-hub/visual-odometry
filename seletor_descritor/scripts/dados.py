@@ -1,4 +1,4 @@
-﻿"""
+"""
 Carregamento dos resultados por par ja gravados pelo pipeline e "replay" da
 integracao da trajetoria.
 
@@ -22,7 +22,7 @@ from pyproj import Geod
 
 MESTRADO = r"C:\Users\bbs_l\OneDrive\Leandro\ITA\MESTRADO"
 ROTAS_DIR = os.path.join(MESTRADO, "Tese", "rotas_quadradas")
-PIPELINE = os.path.join(MESTRADO, "CODIGOS", "visual-odometry")   # codigo oficial (nao a worktree)
+PIPELINE = os.path.join(os.path.expanduser("~"), "MESTRADO_REPOS", "CODIGOS", "visual-odometry")   # codigo oficial (nao a worktree)
 SELETOR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(SELETOR, "dados")
 FIGS = os.path.join(SELETOR, "figuras")

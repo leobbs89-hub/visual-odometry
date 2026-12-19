@@ -49,7 +49,7 @@ except Exception:
     pass
 
 MESTRADO = r"C:\Users\bbs_l\OneDrive\Leandro\ITA\MESTRADO"
-PIPE = os.path.join(MESTRADO, "CODIGOS", "visual-odometry")
+PIPE = os.path.join(os.path.expanduser("~"), "MESTRADO_REPOS", "CODIGOS", "visual-odometry")
 TESE = os.path.join(MESTRADO, "Tese")
 for p in (PIPE, TESE):
     if p not in sys.path:
