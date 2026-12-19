@@ -1,5 +1,12 @@
 # Seletor automático de descritor por par de quadros: relatório
 
+> **Atualização de 2026-12-19.** (1) Parte deste estudo entrou na dissertação (Cap. 3 e 4), sem
+> ALIKED/DISK. (2) O teste pareado nas 56 sequências mostrou que o híbrido SuperPoint+SIFT **não** é
+> significativamente melhor que o SIFT (0,583 % contra 0,622 %, p = 0,35); onde o texto abaixo diz que
+> ele "melhora", leia-se "empata". O ganho do AKAZE+SIFT é de tempo (19 % menos, p = 0,18 no erro).
+> (3) Validação em três cenas novas em andamento: `scripts/rodar_cenas_novas.py` e
+> `scripts/avaliar_cenas_novas.py`. (4) A worktree fica em `~/MESTRADO_REPOS/CODIGOS/`, fora do OneDrive.
+
 Data: 2026-12-17. Branch `seletor-descritor` do repositório `visual-odometry`, worktree em
 `CODIGOS/visual-odometry-seletor/`. Nada foi alterado no pipeline oficial, nos resultados da
 campanha nem na dissertação.
