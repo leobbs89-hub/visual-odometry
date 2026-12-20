@@ -62,18 +62,23 @@ ORCAMENTO_PONTOS = 10000
 # (ver detectors.py::SuperPointDetector).
 _LIGHTGLUE = {"depth_confidence": -1, "width_confidence": -1}
 
+# OFAT v3 (2026-12-20): varredura do limiar de deteccao ampliada. ORB ganhou fastThreshold
+# (antes no padrao, 20), AKAZE desceu o threshold e ganhou o mesmo teto de 10 000 pontos,
+# SuperPoint desceu o detection_threshold. Valores anteriores no historico do git.
 _DET_PARAMS = {
     "ORB": {
         "FLORESTA": {"orb": {"nfeatures": ORCAMENTO_PONTOS, "scaleFactor": 1.1,
-                             "nlevels": 4, "edgeThreshold": 15}},
+                             "nlevels": 4, "edgeThreshold": 15, "fastThreshold": 5}},
         "URBANO":   {"orb": {"nfeatures": ORCAMENTO_PONTOS, "scaleFactor": 1.1,
-                             "nlevels": 8, "edgeThreshold": 15}},
+                             "nlevels": 8, "edgeThreshold": 15, "fastThreshold": 20}},
     },
     "AKAZE": {
-        "FLORESTA": {"akaze": {"threshold": 0.0001, "nOctaves": 4, "nOctaveLayers": 4,
-                               "descriptor_channels": 3, "diffusivity": "PM_G2"}},
-        "URBANO":   {"akaze": {"threshold": 0.0001, "nOctaves": 4, "nOctaveLayers": 6,
-                               "descriptor_channels": 3, "diffusivity": "PM_G1"}},
+        "FLORESTA": {"akaze": {"threshold": 1e-06, "nOctaves": 4, "nOctaveLayers": 4,
+                               "descriptor_channels": 3, "diffusivity": "PM_G2",
+                               "max_points": ORCAMENTO_PONTOS}},
+        "URBANO":   {"akaze": {"threshold": 1e-06, "nOctaves": 4, "nOctaveLayers": 6,
+                               "descriptor_channels": 3, "diffusivity": "PM_G1",
+                               "max_points": ORCAMENTO_PONTOS}},
     },
     "SIFT": {
         "FLORESTA": {"sift": {"nfeatures": ORCAMENTO_PONTOS, "contrastThreshold": 0.01,
@@ -82,7 +87,7 @@ _DET_PARAMS = {
                               "edgeThreshold": 20, "sigma": 1.6, "nOctaveLayers": 3}},
     },
     "SUPERPOINT": {
-        rota: {"superpoint": {"detection_threshold": 0.0005, "nms_radius": 2,
+        rota: {"superpoint": {"detection_threshold": 1e-05, "nms_radius": 2,
                               "max_num_keypoints": ORCAMENTO_PONTOS,
                               "lightglue": dict(_LIGHTGLUE)}}
         for rota in ("FLORESTA", "URBANO")
