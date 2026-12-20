@@ -15,10 +15,15 @@ warnings.filterwarnings("ignore")
 B = os.path.join(D.DADOS, "_cenas_novas"); CENAS = ["AGRICOLA_MT", "URBANO_SP", "CAATINGA_PE"]; NS = [1, 2, 3, 4, 6, 8]
 NOVAS = [dict(fonte="NOVA", rota=c, sub=f"N{n}", base=os.path.join(B, c, f"sub{n}"), gt=os.path.join(B, c, f"sub{n}", "gt.csv"),
               res=os.path.join(B, c, f"sub{n}", "results"), id=f"NOVA/{c}/N{n}") for c in CENAS for n in NS]
+if "--real" in sys.argv:      # gravacoes reais (campanha_real.py), mesma composicao das 56 da tese: Machs, extrapolacao, altitude
+    ALT = {"AGRICOLA_MT": 1810, "URBANO_SP": 2170, "CAATINGA_PE": 1810}
+    NOVAS = [dict(fonte="REAL", rota=c, sub=s, base=b, gt=os.path.join(b, "gt.csv"), res=os.path.join(b, "results"), id=f"REAL/{c}/{s}") for c in CENAS
+             for s in [f"M{m}" for m in (0.5, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0)] + [f"N{n}" for n in range(5, 11)] + [f"H{ALT[c] + h}N{n}" for h in (-500, 0, 750, 1500) for n in (1, 2, 3, 4)]
+             for b in [os.path.join(B, c, "real", s)]]
 _c = D.celulas; D.celulas = lambda: _c() + NOVAS
 PC = os.path.join(D.DADOS, "carac_celulas")
 
-OFAT = "--ofat" in sys.argv; SUF = "_ofat" if OFAT else ""
+OFAT = "--ofat" in sys.argv; SUF = "_ofat" if OFAT else "_real" if "--real" in sys.argv else ""
 
 def csv_de(c, tag):
     """--ofat: usa os parametros otimizados na propria rota (campanha_cenas_novas.py); igual ao URBANO -> results/."""
