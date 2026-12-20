@@ -1,0 +1,133 @@
+{
+  "AKAZE": {
+    "URBANO_SP": {
+      "detector_params": {
+        "akaze": {
+          "threshold": 0.0001,
+          "nOctaves": 4,
+          "nOctaveLayers": 6,
+          "descriptor_channels": 3,
+          "diffusivity": "PM_G2"
+        }
+      },
+      "nn_match_ratio": 0.9,
+      "vencedores": {
+        "akaze.threshold": 0.0001,
+        "akaze.nOctaves": 4,
+        "akaze.nOctaveLayers": 6,
+        "akaze.descriptor_channels": 3,
+        "akaze.diffusivity": "PM_G2",
+        "nn_match_ratio": 0.9
+      }
+    }
+  },
+  "LOFTR": {
+    "URBANO_SP": {
+      "detector_params": {
+        "loftr": {
+          "pretrained": "outdoor"
+        }
+      },
+      "nn_match_ratio": 0.8,
+      "vencedores": {
+        "loftr.pretrained": "outdoor"
+      }
+    }
+  },
+  "MATCHFORMER": {
+    "URBANO_SP": {
+      "detector_params": {
+        "matchformer": {
+          "backbone_type": "largela",
+          "ckpt_path": "MatchFormer/weights/outdoor-large-LA.ckpt",
+          "resolution": [
+            8,
+            2
+          ],
+          "fine_window_size": 5,
+          "fine_concat_coarse_feat": true,
+          "coarse": {
+            "d_model": 256,
+            "d_ffn": 256
+          },
+          "fine": {
+            "d_model": 128,
+            "d_ffn": 128
+          },
+          "match_coarse": {
+            "thr": 0.05,
+            "border_rm": 0,
+            "match_type": "dual_softmax",
+            "dsmax_temperature": 0.1,
+            "train_coarse_percent": 0.2,
+            "train_pad_num_gt_min": 200
+          }
+        }
+      },
+      "nn_match_ratio": 0.8,
+      "vencedores": {
+        "matchformer.match_coarse.thr": 0.05
+      }
+    }
+  },
+  "ORB": {
+    "URBANO_SP": {
+      "detector_params": {
+        "orb": {
+          "nfeatures": 10000,
+          "scaleFactor": 1.1,
+          "nlevels": 4,
+          "edgeThreshold": 15
+        }
+      },
+      "nn_match_ratio": 0.9,
+      "vencedores": {
+        "orb.scaleFactor": 1.1,
+        "orb.nlevels": 4,
+        "orb.edgeThreshold": 15,
+        "nn_match_ratio": 0.9
+      }
+    }
+  },
+  "SIFT": {
+    "URBANO_SP": {
+      "detector_params": {
+        "sift": {
+          "nfeatures": 10000,
+          "contrastThreshold": 0.01,
+          "edgeThreshold": 20,
+          "sigma": 1.6,
+          "nOctaveLayers": 5
+        }
+      },
+      "nn_match_ratio": 0.8,
+      "vencedores": {
+        "sift.contrastThreshold": 0.01,
+        "sift.edgeThreshold": 20,
+        "sift.sigma": 1.6,
+        "sift.nOctaveLayers": 5,
+        "nn_match_ratio": 0.8
+      }
+    }
+  },
+  "SUPERPOINT": {
+    "URBANO_SP": {
+      "detector_params": {
+        "superpoint": {
+          "max_num_keypoints": 10000,
+          "lightglue": {
+            "depth_confidence": -1,
+            "width_confidence": -1
+          },
+          "detection_threshold": 0.0005,
+          "nms_radius": 2
+        }
+      },
+      "nn_match_ratio": 0.8,
+      "vencedores": {
+        "superpoint.detection_threshold": 0.0005,
+        "superpoint.nms_radius": 2
+      }
+    }
+  }
+}

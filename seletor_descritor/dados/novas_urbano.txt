@@ -1,0 +1,265 @@
+C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry\.venv\lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub8\results\MATCHFORMER_GPU\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub8\results\MATCHFORMER_GPU\trajetoria_estimada_MATCHFORMER.kml
+REFEITO AGRICOLA_MT_N8 MATCHFORMER pares 61/61 t 0.474
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\URBANO_SP\sub8\results\ORB\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\URBANO_SP\sub8\results\ORB\trajetoria_estimada_ORB.kml
+REFEITO URBANO_SP_N8 ORB pares 61/61 t 0.554
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\URBANO_SP\sub8\results\AKAZE\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\URBANO_SP\sub8\results\AKAZE\trajetoria_estimada_AKAZE.kml
+REFEITO URBANO_SP_N8 AKAZE pares 61/61 t 0.609
+Frame 2: poucas correspondências. Pulando.
+Frame 6: poucas correspondências. Pulando.
+Frame 7: poucas correspondências. Pulando.
+Frame 10: poucas correspondências. Pulando.
+Frame 11: poucas correspondências. Pulando.
+Frame 13: poucas correspondências. Pulando.
+Frame 17: poucas correspondências. Pulando.
+Frame 18: poucas correspondências. Pulando.
+Frame 19: poucas correspondências. Pulando.
+Frame 23: poucas correspondências. Pulando.
+Frame 69: poucas correspondências. Pulando.
+Frame 70: poucas correspondências. Pulando.
+Frame 71: poucas correspondências. Pulando.
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub6\results\ORB\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub6\results\ORB\trajetoria_estimada_ORB.kml
+REFEITO AGRICOLA_MT_N6 ORB pares 68/81 t 0.101
+Frame 4: poucas correspondências. Pulando.
+Frame 5: poucas correspondências. Pulando.
+Frame 12: poucas correspondências. Pulando.
+Frame 13: poucas correspondências. Pulando.
+Frame 21: poucas correspondências. Pulando.
+Frame 22: poucas correspondências. Pulando.
+Frame 34: poucas correspondências. Pulando.
+Frame 35: poucas correspondências. Pulando.
+Frame 36: poucas correspondências. Pulando.
+Frame 37: poucas correspondências. Pulando.
+Frame 38: poucas correspondências. Pulando.
+Frame 39: poucas correspondências. Pulando.
+Frame 46: poucas correspondências. Pulando.
+Frame 47: poucas correspondências. Pulando.
+Frame 137: poucas correspondências. Pulando.
+Frame 138: poucas correspondências. Pulando.
+Frame 139: poucas correspondências. Pulando.
+Frame 140: poucas correspondências. Pulando.
+Frame 142: poucas correspondências. Pulando.
+Frame 143: poucas correspondências. Pulando.
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub3\results\ORB\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub3\results\ORB\trajetoria_estimada_ORB.kml
+REFEITO AGRICOLA_MT_N3 ORB pares 143/163 t 0.074
+Frame 13: poucas correspondências. Pulando.
+Frame 34: poucas correspondências. Pulando.
+Frame 35: poucas correspondências. Pulando.
+Frame 36: poucas correspondências. Pulando.
+Frame 37: poucas correspondências. Pulando.
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub3\results\AKAZE\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub3\results\AKAZE\trajetoria_estimada_AKAZE.kml
+REFEITO AGRICOLA_MT_N3 AKAZE pares 158/163 t 0.077
+Frame 6: poucas correspondências. Pulando.
+Frame 7: poucas correspondências. Pulando.
+Frame 8: poucas correspondências. Pulando.
+Frame 19: poucas correspondências. Pulando.
+Frame 20: poucas correspondências. Pulando.
+Frame 32: poucas correspondências. Pulando.
+Frame 33: poucas correspondências. Pulando.
+Frame 52: poucas correspondências. Pulando.
+Frame 53: poucas correspondências. Pulando.
+Frame 54: poucas correspondências. Pulando.
+Frame 55: poucas correspondências. Pulando.
+Frame 56: poucas correspondências. Pulando.
+Frame 57: poucas correspondências. Pulando.
+Frame 58: poucas correspondências. Pulando.
+Frame 59: poucas correspondências. Pulando.
+Frame 69: poucas correspondências. Pulando.
+Frame 70: poucas correspondências. Pulando.
+Frame 205: poucas correspondências. Pulando.
+Frame 206: poucas correspondências. Pulando.
+Frame 207: poucas correspondências. Pulando.
+Frame 208: poucas correspondências. Pulando.
+Frame 209: poucas correspondências. Pulando.
+Frame 210: poucas correspondências. Pulando.
+Frame 211: poucas correspondências. Pulando.
+Frame 213: poucas correspondências. Pulando.
+Frame 214: poucas correspondências. Pulando.
+Frame 215: poucas correspondências. Pulando.
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub2\results\ORB\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub2\results\ORB\trajetoria_estimada_ORB.kml
+REFEITO AGRICOLA_MT_N2 ORB pares 218/245 t 0.071
+Frame 12: poucas correspondências. Pulando.
+Frame 13: poucas correspondências. Pulando.
+Frame 14: poucas correspondências. Pulando.
+Frame 15: poucas correspondências. Pulando.
+Frame 16: poucas correspondências. Pulando.
+Frame 36: poucas correspondências. Pulando.
+Frame 39: poucas correspondências. Pulando.
+Frame 40: poucas correspondências. Pulando.
+Frame 41: poucas correspondências. Pulando.
+Frame 64: poucas correspondências. Pulando.
+Frame 65: poucas correspondências. Pulando.
+Frame 66: poucas correspondências. Pulando.
+Frame 104: poucas correspondências. Pulando.
+Frame 105: poucas correspondências. Pulando.
+Frame 106: poucas correspondências. Pulando.
+Frame 107: poucas correspondências. Pulando.
+Frame 108: poucas correspondências. Pulando.
+Frame 109: poucas correspondências. Pulando.
+Frame 110: poucas correspondências. Pulando.
+Frame 111: poucas correspondências. Pulando.
+Frame 112: poucas correspondências. Pulando.
+Frame 113: poucas correspondências. Pulando.
+Frame 114: poucas correspondências. Pulando.
+Frame 115: poucas correspondências. Pulando.
+Frame 116: poucas correspondências. Pulando.
+Frame 117: poucas correspondências. Pulando.
+Frame 118: poucas correspondências. Pulando.
+Frame 119: poucas correspondências. Pulando.
+Frame 138: poucas correspondências. Pulando.
+Frame 139: poucas correspondências. Pulando.
+Frame 140: poucas correspondências. Pulando.
+Frame 141: poucas correspondências. Pulando.
+Frame 410: poucas correspondências. Pulando.
+Frame 411: poucas correspondências. Pulando.
+Frame 412: poucas correspondências. Pulando.
+Frame 413: poucas correspondências. Pulando.
+Frame 414: poucas correspondências. Pulando.
+Frame 415: poucas correspondências. Pulando.
+Frame 416: poucas correspondências. Pulando.
+Frame 417: poucas correspondências. Pulando.
+Frame 418: poucas correspondências. Pulando.
+Frame 419: poucas correspondências. Pulando.
+Frame 420: poucas correspondências. Pulando.
+Frame 421: poucas correspondências. Pulando.
+Frame 426: poucas correspondências. Pulando.
+Frame 427: poucas correspondências. Pulando.
+Frame 428: poucas correspondências. Pulando.
+Frame 429: poucas correspondências. Pulando.
+Frame 430: poucas correspondências. Pulando.
+Frame 431: poucas correspondências. Pulando.
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub1\results\ORB\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub1\results\ORB\trajetoria_estimada_ORB.kml
+REFEITO AGRICOLA_MT_N1 ORB pares 441/491 t 0.068
+Frame 39: poucas correspondências. Pulando.
+Frame 104: poucas correspondências. Pulando.
+Frame 105: poucas correspondências. Pulando.
+Frame 106: poucas correspondências. Pulando.
+Frame 107: poucas correspondências. Pulando.
+Frame 108: poucas correspondências. Pulando.
+Frame 109: poucas correspondências. Pulando.
+Frame 110: poucas correspondências. Pulando.
+Frame 111: poucas correspondências. Pulando.
+Frame 112: poucas correspondências. Pulando.
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub1\results\AKAZE\trajetoria_real.kml
+Arquivo KML salvo em: C:\Users\bbs_l\MESTRADO_REPOS\CODIGOS\visual-odometry-seletor\seletor_descritor\dados\_cenas_novas\AGRICOLA_MT\sub1\results\AKAZE\trajetoria_estimada_AKAZE.kml
+REFEITO AGRICOLA_MT_N1 AKAZE pares 481/491 t 0.075
+AVALIACAO INICIO Sat Dec 19 20:09:12     2026
+pares pulados: NOVA/AGRICOLA_MT/N1 ORB 50/491
+pares pulados: NOVA/AGRICOLA_MT/N1 AKAZE 10/491
+pares pulados: NOVA/AGRICOLA_MT/N2 ORB 27/245
+pares pulados: NOVA/AGRICOLA_MT/N2 AKAZE 5/245
+pares pulados: NOVA/AGRICOLA_MT/N3 ORB 20/163
+pares pulados: NOVA/AGRICOLA_MT/N3 AKAZE 5/163
+pares pulados: NOVA/AGRICOLA_MT/N4 ORB 16/122
+pares pulados: NOVA/AGRICOLA_MT/N4 AKAZE 3/122
+pares pulados: NOVA/AGRICOLA_MT/N6 ORB 13/81
+pares pulados: NOVA/AGRICOLA_MT/N6 AKAZE 4/81
+pares pulados: NOVA/AGRICOLA_MT/N8 ORB 11/61
+pares pulados: NOVA/AGRICOLA_MT/N8 AKAZE 5/61
+pares pulados: NOVA/AGRICOLA_MT/N8 SIFT 2/61
+pares pulados: NOVA/AGRICOLA_MT/N8 SP 2/61
+pares: {'FLORESTA': 3098, 'URBANO': 3098, 'AGRICOLA_MT': 1163, 'CAATINGA_PE': 1163, 'URBANO_SP': 1163}
+
+erro relativo % por sequencia
+desc              ORB  AKAZE   SIFT     SP  LoFTR    MF
+cena        N                                          
+AGRICOLA_MT N1  30.97  63.56   2.05   1.16   0.61  2.74
+            N2  27.05  25.73   3.32   0.17   0.27  0.47
+            N3  30.46  30.56  42.70   0.62   0.67  1.06
+            N4  44.12  33.97   1.24   1.73   1.39  2.49
+            N6  20.45  18.19  43.88   6.34   3.19  2.93
+            N8  20.59  12.12  60.82  13.79   2.95  5.01
+CAATINGA_PE N1   1.46   1.04   1.08   1.92   1.57  1.15
+            N2   1.03   0.34   0.44   1.83   0.40  0.17
+            N3   0.51   0.52   0.41   0.76   0.26  0.45
+            N4   0.76   0.24   0.51   0.99   0.42  0.79
+            N6   1.77   0.61   0.74   2.61   0.45  0.58
+            N8  10.27   3.25   1.39   4.27   2.82  3.20
+URBANO_SP   N1   0.23   0.27   0.38   1.97   1.44  0.08
+            N2   0.58   0.43   0.20   0.63   0.49  0.79
+            N3   0.28   0.47   0.16   0.48   0.59  0.47
+            N4   0.60   0.47   0.53   0.29   0.41  0.34
+            N6   2.83   1.20   0.92   0.35   0.81  1.12
+            N8  10.41  23.25   1.04   0.61   1.76  1.57
+
+falha % por cena
+              ORB  AKAZE  SIFT    SP  LoFTR   MF
+AGRICOLA_MT  40.2   25.0  11.1  12.8    6.1  8.9
+CAATINGA_PE  14.5    6.3   3.0  11.1    6.0  7.1
+FLORESTA      9.2    7.5   3.0  12.5    5.7  5.9
+URBANO       12.3    7.7   3.6   9.8    6.0  6.6
+URBANO_SP    11.3    5.3   2.6   9.5    5.8  5.4
+
+falha % por sobreposicao, cenas novas
+              ORB  AKAZE  SIFT    SP  LoFTR    MF     n
+voo_sobrep                                             
+(-1.0, 0.2]  60.7   73.2  34.4  51.4   50.3  55.2   183
+(0.2, 0.3]    NaN    NaN   NaN   NaN    NaN   NaN     0
+(0.3, 0.5]   40.3   28.4  12.8  36.2   20.6  23.9   243
+(0.5, 0.7]   24.7   11.6   6.3  11.0    3.0   5.8   855
+(0.7, 1.0]   15.8    5.6   2.1   5.1    1.8   1.8  2208
+
+AUC treino nas 56, teste nas novas (media das 3 cenas)
+desc             ORB  AKAZE  SIFT    SP  LoFTR    MF
+fam                                                 
+textura         0.51   0.56  0.55  0.53   0.55  0.53
+correlacao      0.65   0.81  0.72  0.71   0.79  0.81
+plano           0.65   0.79  0.75  0.75   0.81  0.81
+inliers         0.79   0.85  0.80  0.81   0.88  0.88
+corr+plano+inl  0.79   0.84  0.78  0.86   0.88  0.89
+tudo            0.78   0.86  0.81  0.86   0.87  0.88
+
+AUC 5 cenas, deixa uma fora (media)
+desc             ORB  AKAZE  SIFT    SP  LoFTR    MF
+fam                                                 
+textura         0.54   0.51  0.53  0.53   0.54  0.55
+correlacao      0.70   0.83  0.76  0.73   0.81  0.82
+plano           0.68   0.84  0.76  0.74   0.82  0.83
+inliers         0.81   0.87  0.79  0.83   0.88  0.89
+corr+plano+inl  0.83   0.87  0.77  0.88   0.88  0.90
+tudo            0.83   0.88  0.79  0.87   0.88  0.89
+
+AUC textura por cena (A)
+desc          ORB  AKAZE  SIFT    SP  LoFTR    MF
+cena                                             
+AGRICOLA_MT  0.40   0.53  0.54  0.50   0.52  0.54
+CAATINGA_PE  0.62   0.52  0.61  0.58   0.59  0.52
+URBANO_SP    0.53   0.63  0.50  0.52   0.54  0.53
+
+== B ajuste nas 56, teste nas 18 novas
+SIFT                             media 8.990 mediana 0.983 pior  60.82 tempo 0.470 SIFT   nan%  dif +0.000 p=1.000  AGRI 25.67 CAAT 0.76 URBA 0.54
+SP                               media 2.251 mediana 1.073 pior  13.79 tempo 0.173 SIFT   nan%  dif -6.739 p=0.865  AGRI 3.97 CAAT 2.06 URBA 0.72
+AKAZE                            media 12.011 mediana 1.120 pior  63.56 tempo 0.302 SIFT   nan%  dif +3.022 p=0.468  AGRI 30.69 CAAT 1.00 URBA 4.35
+IDEAL6                           media 2.253 mediana 0.659 pior   9.50 tempo 0.441 SIFT   nan%  dif -6.736 p=0.196  AGRI 5.83 CAAT 0.40 URBA 0.54
+H2_SP>SIFT            precisao   media 9.078 mediana 1.003 pior  60.82 tempo 0.498 SIFT  68.5%  dif +0.088 p=0.113  AGRI 25.68 CAAT 0.80 URBA 0.75
+H2_SP>SIFT            economico  media 9.193 mediana 1.210 pior  60.82 tempo 0.449 SIFT  57.5%  dif +0.203 p=0.028  AGRI 25.87 CAAT 0.91 URBA 0.80
+CASCATA_INL_SP>SIFT   precisao   media 9.051 mediana 1.060 pior  60.82 tempo 0.588 SIFT  91.9%  dif +0.062 p=0.953  AGRI 25.59 CAAT 0.76 URBA 0.80
+CASCATA_INL_SP>SIFT   economico  media 9.058 mediana 0.974 pior  60.82 tempo 0.496 SIFT  80.2%  dif +0.069 p=0.875  AGRI 25.59 CAAT 0.73 URBA 0.86
+H2_AKAZE>SIFT         precisao   media 11.109 mediana 0.959 pior  60.82 tempo 0.471 SIFT  40.9%  dif +2.119 p=0.532  AGRI 31.98 CAAT 0.74 URBA 0.60
+H2_AKAZE>SIFT         economico  media 11.109 mediana 0.959 pior  60.82 tempo 0.471 SIFT  40.9%  dif +2.119 p=0.532  AGRI 31.98 CAAT 0.74 URBA 0.60
+CASCATA_INL_AKAZE>SIFTprecisao   media 9.010 mediana 0.958 pior  60.82 tempo 0.476 SIFT  54.9%  dif +0.020 p=0.695  AGRI 25.69 CAAT 0.75 URBA 0.59
+CASCATA_INL_AKAZE>SIFTeconomico  media 9.010 mediana 1.036 pior  60.82 tempo 0.440 SIFT  49.3%  dif +0.021 p=0.551  AGRI 25.68 CAAT 0.73 URBA 0.62
+
+== C 5 cenas, deixa uma fora (74 seq.)
+SIFT                             media 2.657 mediana 0.509 pior  60.82 tempo 0.663 SIFT   nan%  dif +0.000 p=1.000  AGRI 25.67 CAAT 0.76 FLOR 0.60 URBA 0.65 URBA 0.54
+SP                               media 1.644 mediana 0.800 pior  13.79 tempo 0.225 SIFT   nan%  dif -1.014 p=0.000  AGRI 3.97 CAAT 2.06 FLOR 1.52 URBA 1.38 URBA 0.72
+AKAZE                            media 4.590 mediana 0.628 pior  63.56 tempo 0.290 SIFT   nan%  dif +1.933 p=0.002  AGRI 30.69 CAAT 1.00 FLOR 2.26 URBA 2.15 URBA 4.35
+IDEAL6                           media 0.867 mediana 0.312 pior   9.50 tempo 0.463 SIFT   nan%  dif -1.790 p=0.000  AGRI 5.83 CAAT 0.40 FLOR 0.42 URBA 0.42 URBA 0.54
+H2_SP>SIFT            precisao   media 3.102 mediana 0.791 pior  60.82 tempo 0.286 SIFT  14.9%  dif +0.445 p=0.000  AGRI 25.60 CAAT 1.39 FLOR 1.37 URBA 0.89 URBA 0.73
+H2_SP>SIFT            economico  media 3.305 mediana 0.818 pior  60.82 tempo 0.238 SIFT   6.5%  dif +0.648 p=0.000  AGRI 25.71 CAAT 2.09 FLOR 1.55 URBA 1.07 URBA 0.73
+CASCATA_INL_SP>SIFT   precisao   media 3.403 mediana 0.838 pior  60.82 tempo 0.235 SIFT   8.1%  dif +0.746 p=0.000  AGRI 25.67 CAAT 2.06 FLOR 1.52 URBA 1.38 URBA 0.72
+CASCATA_INL_SP>SIFT   economico  media 3.396 mediana 0.838 pior  60.82 tempo 0.235 SIFT   7.7%  dif +0.739 p=0.000  AGRI 25.58 CAAT 2.06 FLOR 1.52 URBA 1.38 URBA 0.72
+H2_AKAZE>SIFT         precisao   media 3.414 mediana 0.692 pior  60.82 tempo 0.488 SIFT  28.1%  dif +0.757 p=0.004  AGRI 33.53 CAAT 0.72 FLOR 0.77 URBA 0.78 URBA 0.62
+H2_AKAZE>SIFT         economico  media 3.468 mediana 0.624 pior  60.82 tempo 0.418 SIFT  19.0%  dif +0.811 p=0.007  AGRI 33.53 CAAT 0.67 FLOR 0.83 URBA 0.87 URBA 0.65
+CASCATA_INL_AKAZE>SIFTprecisao   media 2.678 mediana 0.553 pior  60.82 tempo 0.747 SIFT  75.2%  dif +0.020 p=0.583  AGRI 25.67 CAAT 0.75 FLOR 0.64 URBA 0.65 URBA 0.59
+CASCATA_INL_AKAZE>SIFTeconomico  media 2.869 mediana 0.603 pior  60.82 tempo 0.429 SIFT  24.1%  dif +0.212 p=0.007  AGRI 25.68 CAAT 0.66 FLOR 0.74 URBA 1.02 URBA 0.79
+CADEIA2 FIM rc=0 Sat Dec 19 20:14:10     2026

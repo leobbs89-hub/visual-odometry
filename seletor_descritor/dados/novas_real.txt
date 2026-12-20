@@ -1,0 +1,217 @@
+pares pulados: REAL/AGRICOLA_MT/M0.5 ORB 50/491
+pares pulados: REAL/AGRICOLA_MT/M0.5 AKAZE 10/491
+pares pulados: REAL/AGRICOLA_MT/M0.8 ORB 34/306
+pares pulados: REAL/AGRICOLA_MT/M0.8 AKAZE 6/306
+pares pulados: REAL/AGRICOLA_MT/M1.0 ORB 26/244
+pares pulados: REAL/AGRICOLA_MT/M1.0 AKAZE 4/244
+pares pulados: REAL/AGRICOLA_MT/M1.2 ORB 23/203
+pares pulados: REAL/AGRICOLA_MT/M1.2 AKAZE 4/203
+pares pulados: REAL/AGRICOLA_MT/M1.5 ORB 20/162
+pares pulados: REAL/AGRICOLA_MT/M1.5 AKAZE 3/162
+pares pulados: REAL/AGRICOLA_MT/M1.8 ORB 19/135
+pares pulados: REAL/AGRICOLA_MT/M1.8 AKAZE 2/135
+pares pulados: REAL/AGRICOLA_MT/M2.0 ORB 17/121
+pares pulados: REAL/AGRICOLA_MT/M2.0 AKAZE 4/121
+pares pulados: REAL/AGRICOLA_MT/N5 ORB 18/98
+pares pulados: REAL/AGRICOLA_MT/N5 AKAZE 5/98
+pares pulados: REAL/AGRICOLA_MT/N6 ORB 13/81
+pares pulados: REAL/AGRICOLA_MT/N6 AKAZE 4/81
+pares pulados: REAL/AGRICOLA_MT/N7 ORB 14/70
+pares pulados: REAL/AGRICOLA_MT/N7 AKAZE 7/70
+pares pulados: REAL/AGRICOLA_MT/N8 ORB 11/61
+pares pulados: REAL/AGRICOLA_MT/N8 AKAZE 5/61
+pares pulados: REAL/AGRICOLA_MT/N8 SP 2/61
+pares pulados: REAL/AGRICOLA_MT/N9 ORB 8/54
+pares pulados: REAL/AGRICOLA_MT/N9 AKAZE 4/54
+pares pulados: REAL/AGRICOLA_MT/N9 SP 16/54
+pares pulados: REAL/AGRICOLA_MT/N10 ORB 10/49
+pares pulados: REAL/AGRICOLA_MT/N10 AKAZE 4/49
+pares pulados: REAL/AGRICOLA_MT/N10 SP 43/49
+pares pulados: REAL/AGRICOLA_MT/N10 MF 1/49
+pares pulados: REAL/AGRICOLA_MT/H1310N2 ORB 2/64
+pares pulados: REAL/AGRICOLA_MT/H1310N3 ORB 1/43
+pares pulados: REAL/AGRICOLA_MT/H1310N4 ORB 2/32
+pares pulados: REAL/AGRICOLA_MT/H1310N4 SP 3/32
+pares pulados: REAL/AGRICOLA_MT/H1810N1 ORB 1/129
+pares pulados: REAL/AGRICOLA_MT/H1810N2 ORB 2/64
+pares pulados: REAL/AGRICOLA_MT/H1810N3 ORB 1/43
+pares pulados: REAL/AGRICOLA_MT/H1810N4 ORB 1/32
+pares pulados: REAL/AGRICOLA_MT/H1810N4 SP 1/32
+pares pulados: REAL/URBANO_SP/N10 SP 37/49
+pares pulados: REAL/CAATINGA_PE/N10 SP 34/49
+pares: {'AGRICOLA_MT': 3147, 'URBANO_SP': 3147, 'CAATINGA_PE': 3147, 'FLORESTA': 3098, 'URBANO': 3098}
+REPLAY DIVERGE REAL/AGRICOLA_MT/H1810N4 SIFT 0.9841985714298801 0.9205555194256361
+REPLAY DIVERGE REAL/AGRICOLA_MT/N10 SIFT 26.150879528487124 27.123021096898217
+REPLAY DIVERGE REAL/CAATINGA_PE/N10 SIFT 3.658388230535692 2.615090748720773
+REPLAY DIVERGE REAL/URBANO_SP/N10 SIFT 18.03030311524778 17.391573312550463
+REPLAY DIVERGE REAL/AGRICOLA_MT/H1310N4 AKAZE 110.9165160035341 109.23812511509512
+REPLAY DIVERGE REAL/AGRICOLA_MT/H1810N4 AKAZE 52.016391605034784 50.97928060438692
+REPLAY DIVERGE REAL/AGRICOLA_MT/H2560N4 AKAZE 104.20712057522161 104.33229402545791
+REPLAY DIVERGE REAL/AGRICOLA_MT/H3310N4 AKAZE 185.64369752425162 187.01831470141323
+REPLAY DIVERGE REAL/CAATINGA_PE/N10 AKAZE 6.640012682593755 5.91876282886078
+REPLAY DIVERGE REAL/CAATINGA_PE/N9 AKAZE 8.402482932843245 8.96616761722238
+REPLAY DIVERGE REAL/URBANO_SP/N10 AKAZE 5.102717863750517 5.530138547201784
+REPLAY DIVERGE REAL/URBANO_SP/N9 AKAZE 12.57620808919689 13.707420516093821
+
+erro relativo % por sequencia
+desc                    ORB   AKAZE   SIFT     SP  LoFTR     MF
+cena        N                                                  
+AGRICOLA_MT H1310N1  175.65   53.03   4.60   2.38   1.47   2.24
+            H1310N2  122.75  148.13   1.51   3.04   1.44   2.07
+            H1310N3   70.93   81.57   2.66  16.45   2.97   1.34
+            H1310N4   65.15  109.24   2.54  12.05   1.39   5.43
+            H1810N1   69.21    2.61   1.76   1.33   1.42   1.19
+            H1810N2   95.92   70.04   1.92   3.10   1.42   2.28
+            H1810N3   18.50  148.83   2.46   4.24   1.30   2.30
+            H1810N4  159.85   50.98   0.92  22.32   6.56   2.41
+            H2560N1   90.00    0.83   2.31   1.00   0.99   2.15
+            H2560N2  126.60    3.11   1.50   1.28   1.45   1.01
+            H2560N3   74.20    5.60   2.80   1.29   1.49   2.28
+            H2560N4   70.05  104.33   0.80   1.96   0.86   2.03
+            H3310N1    0.77    1.00   1.39   0.82   1.20   1.26
+            H3310N2   29.24    1.12   1.54   0.91   1.17   1.03
+            H3310N3  122.63    5.34   0.84   2.39   1.26   1.01
+            H3310N4  119.65  187.02   3.69   1.06   1.22   1.99
+            M0.5      12.38   63.56   0.99   1.16   0.61   2.74
+            M0.8      15.46    9.54   0.20   0.90   0.39   1.03
+            M1.0      14.26   31.53   0.64   1.08   0.01   0.34
+            M1.2      34.15   16.65   0.65   0.65   0.53   1.19
+            M1.5      28.98   35.33   0.71   0.48   0.34   0.62
+            M1.8      12.43   39.60   0.47   1.07   1.08   0.38
+            M2.0      25.68   48.41   0.07   0.43   0.30   0.07
+            N10        8.54    8.23  27.12  10.28  12.86   6.58
+            N5        37.01   20.01   0.77   3.23   1.80   1.91
+            N6        14.24   18.19   1.96   6.34   3.19   2.93
+            N7        41.70   27.92  56.42   3.14   4.55   4.25
+            N8        21.89   12.12   2.12  13.79   2.95   5.01
+            N9         9.63    5.41  33.40  13.18  57.49  71.82
+CAATINGA_PE H1310N1    1.13    0.54   2.08   0.32   0.20   0.56
+            H1310N2    0.64    0.41   1.30   0.16   0.34   1.17
+            H1310N3    1.02    1.12   0.45   0.96   1.15   1.40
+            H1310N4    4.59   11.82   3.13   1.26   0.76   4.66
+            H1810N1    1.67    2.47   2.26   2.67   0.57   0.72
+            H1810N2    0.36    0.43   0.30   1.28   0.88   1.31
+            H1810N3    1.02    0.75   0.40   0.19   0.59   1.76
+            H1810N4    8.59    4.55   0.03   3.15   2.56   0.46
+            H2560N1    1.32    1.37   2.50   0.46   0.70   1.23
+            H2560N2    1.36    0.83   0.48   1.09   0.23   1.62
+            H2560N3    0.43    1.27   0.19   0.08   0.13   0.87
+            H2560N4    6.50    5.83   3.05   2.74   4.21   3.63
+            H3310N1    1.71    2.06   2.03   0.95   0.89   1.97
+            H3310N2    0.65    0.65   0.73   1.31   0.80   1.21
+            H3310N3    0.60    2.91   0.14   1.49   1.75   1.54
+            H3310N4   37.60   15.37   1.18   0.30   3.00   3.34
+            M0.5       1.63    1.04   0.84   1.92   1.57   1.15
+            M0.8       2.82    1.05   1.19   0.64   1.08   1.70
+            M1.0       1.41    0.32   0.68   1.84   1.04   1.05
+            M1.2       1.77    0.64   0.81   1.68   0.67   1.36
+            M1.5       0.81    0.82   1.20   0.78   1.28   0.93
+            M1.8       0.35    0.76   0.88   0.87   0.03   0.96
+            M2.0       1.59    0.86   0.29   0.32   0.54   0.31
+            N10        7.42    5.92   2.62   0.86  18.87   4.18
+            N5         1.31    0.64   0.31   1.93   0.60   0.55
+            N6         0.57    0.61   0.58   2.61   0.45   0.58
+            N7         2.90    0.94   0.24   0.99   0.41   1.87
+            N8         9.34    3.25   2.19   4.27   2.82   3.20
+            N9        38.44    8.97   1.76  42.58   4.00  10.44
+URBANO_SP   H1670N1    0.82    0.23   0.58   1.72   0.21   0.78
+            H1670N2    0.85    0.57   0.26   1.47   1.67   0.52
+            H1670N3    0.68    0.33   0.40   0.78   0.57   0.85
+            H1670N4    2.67    9.20   0.62   1.72   2.58   2.67
+            H2170N1    1.26    0.96   0.23   1.55   0.56   0.35
+            H2170N2    2.56    0.21   0.46   0.63   0.37   0.89
+            H2170N3    0.35    2.17   0.44   0.44   0.30   0.48
+            H2170N4    7.52    0.55   1.06   2.04   0.26   2.72
+            H2920N1    1.26    0.20   0.82   0.21   0.31   1.03
+            H2920N2    1.12    0.85   0.06   0.75   0.55   0.16
+            H2920N3    0.36    0.86   0.12   0.26   0.32   0.40
+            H2920N4    5.01    6.80   0.26   1.29   1.10   1.29
+            H3670N1    1.51    0.98   0.91   0.74   1.10   1.00
+            H3670N2    0.32    0.27   0.42   0.90   0.27   2.00
+            H3670N3    1.26    1.45   0.27   1.37   1.14   0.74
+            H3670N4    3.23    2.85   0.12   0.20   4.98   3.45
+            M0.5       1.90    0.21   0.62   1.97   1.44   0.87
+            M0.8       0.34    0.44   0.05   1.57   0.15   0.23
+            M1.0       0.78    0.19   0.19   0.52   0.03   0.42
+            M1.2       1.48    0.25   0.10   0.35   0.59   0.09
+            M1.5       0.84    0.39   0.30   0.60   0.73   0.23
+            M1.8       0.63    0.13   0.27   0.87   0.47   0.62
+            M2.0       0.75    0.15   0.24   0.14   0.36   0.08
+            N10        2.09    5.53  17.39  16.86   6.50   7.66
+            N5         1.10    0.52   0.60   0.95   0.59   1.31
+            N6         1.04    1.05   0.69   0.35   0.81   0.79
+            N7         1.55    2.17   1.08   2.17   1.21   1.42
+            N8        11.46   22.72   1.96   0.61   1.76   2.93
+            N9        33.53   13.71   7.18  30.81  44.54  42.97
+
+falha % por cena
+              ORB  AKAZE  SIFT    SP  LoFTR    MF
+AGRICOLA_MT  39.3   30.1  11.0  17.5   11.4  13.2
+CAATINGA_PE  16.7   10.1   6.3  15.1    9.2  11.2
+FLORESTA      9.2    7.5   3.0  12.5    5.7   5.9
+URBANO       12.3    7.7   3.6   9.8    6.0   6.6
+URBANO_SP    15.8   10.2   6.0  12.2    9.7   8.6
+
+falha % por sobreposicao, cenas novas
+              ORB  AKAZE  SIFT    SP  LoFTR    MF     n
+voo_sobrep                                             
+(-1.0, 0.2]  73.0   79.6  45.6  52.3   59.9  60.6   862
+(0.2, 0.3]   49.1   40.2  19.2  44.2   27.7  33.5   224
+(0.3, 0.5]   32.9   22.3  10.0  27.6   17.7  19.6  1053
+(0.5, 0.7]   23.0   12.3   4.7  13.1    5.1   6.4  2022
+(0.7, 1.0]   13.4    6.2   1.8   5.8    1.6   2.0  5280
+
+AUC treino nas 56, teste nas novas (media das 3 cenas)
+desc             ORB  AKAZE  SIFT    SP  LoFTR    MF
+fam                                                 
+textura         0.51   0.53  0.54  0.52   0.54  0.52
+correlacao      0.72   0.84  0.79  0.73   0.84  0.83
+plano           0.69   0.83  0.80  0.75   0.86  0.85
+inliers         0.82   0.87  0.86  0.81   0.90  0.89
+corr+plano+inl  0.81   0.87  0.85  0.86   0.90  0.89
+tudo            0.81   0.88  0.86  0.86   0.90  0.88
+
+AUC 5 cenas, deixa uma fora (media)
+desc             ORB  AKAZE  SIFT    SP  LoFTR    MF
+fam                                                 
+textura         0.57   0.54  0.55  0.54   0.54  0.55
+correlacao      0.74   0.86  0.82  0.75   0.84  0.84
+plano           0.73   0.87  0.83  0.75   0.87  0.86
+inliers         0.83   0.89  0.84  0.84   0.91  0.90
+corr+plano+inl  0.84   0.88  0.85  0.88   0.91  0.90
+tudo            0.84   0.89  0.87  0.88   0.91  0.90
+
+AUC textura por cena (A)
+desc          ORB  AKAZE  SIFT    SP  LoFTR    MF
+cena                                             
+AGRICOLA_MT  0.40   0.54  0.56  0.49   0.54  0.50
+CAATINGA_PE  0.60   0.49  0.52  0.56   0.56  0.53
+URBANO_SP    0.54   0.56  0.54  0.51   0.52  0.53
+
+== B ajuste nas 56, teste nas 18 novas
+SIFT                             media 2.647 mediana 0.805 pior  56.42 tempo 0.742 SIFT   nan%  dif +0.000 p=1.000  AGRI 5.47 CAAT 1.17 URBA 1.30
+SP                               media 3.274 mediana 1.261 pior  42.58 tempo 0.159 SIFT   nan%  dif +0.627 p=0.010  AGRI 4.53 CAAT 2.75 URBA 2.55
+AKAZE                            media 16.821 mediana 2.061 pior 187.02 tempo 0.289 SIFT   nan%  dif +14.174 p=0.000  AGRI 45.15 CAAT 2.70 URBA 2.62
+IDEAL6                           media 2.019 mediana 0.562 pior  15.74 tempo 0.472 SIFT   nan%  dif -0.628 p=0.026  AGRI 4.14 CAAT 0.95 URBA 0.97
+H2_SP>SIFT            precisao   media 2.542 mediana 0.824 pior  55.51 tempo 0.767 SIFT  76.5%  dif -0.105 p=0.036  AGRI 5.27 CAAT 1.01 URBA 1.35
+H2_SP>SIFT            economico  media 2.521 mediana 0.850 pior  55.24 tempo 0.710 SIFT  68.4%  dif -0.126 p=0.058  AGRI 5.20 CAAT 0.99 URBA 1.37
+CASCATA_INL_SP>SIFT   precisao   media 2.665 mediana 0.805 pior  56.42 tempo 0.867 SIFT  95.1%  dif +0.018 p=0.322  AGRI 5.47 CAAT 1.17 URBA 1.36
+CASCATA_INL_SP>SIFT   economico  media 2.704 mediana 0.841 pior  56.42 tempo 0.800 SIFT  86.3%  dif +0.057 p=0.623  AGRI 5.45 CAAT 1.16 URBA 1.51
+H2_AKAZE>SIFT         precisao   media 4.749 mediana 0.960 pior  56.13 tempo 0.660 SIFT  48.4%  dif +2.102 p=0.025  AGRI 11.73 CAAT 1.10 URBA 1.41
+H2_AKAZE>SIFT         economico  media 4.749 mediana 0.960 pior  56.13 tempo 0.660 SIFT  48.4%  dif +2.102 p=0.025  AGRI 11.73 CAAT 1.10 URBA 1.41
+CASCATA_INL_AKAZE>SIFTprecisao   media 2.594 mediana 0.803 pior  56.42 tempo 0.753 SIFT  64.5%  dif -0.053 p=0.253  AGRI 5.41 CAAT 1.05 URBA 1.33
+CASCATA_INL_AKAZE>SIFTeconomico  media 2.602 mediana 0.845 pior  56.42 tempo 0.712 SIFT  59.0%  dif -0.045 p=0.561  AGRI 5.38 CAAT 1.06 URBA 1.37
+
+== C 5 cenas, deixa uma fora (74 seq.)
+SIFT                             media 1.854 mediana 0.650 pior  56.42 tempo 0.736 SIFT   nan%  dif +0.000 p=1.000  AGRI 5.47 CAAT 1.17 FLOR 0.60 URBA 0.65 URBA 1.30
+SP                               media 2.559 mediana 0.958 pior  42.58 tempo 0.192 SIFT   nan%  dif +0.705 p=0.000  AGRI 4.53 CAAT 2.75 FLOR 1.52 URBA 1.38 URBA 2.55
+AKAZE                            media 11.097 mediana 1.004 pior 187.02 tempo 0.288 SIFT   nan%  dif +9.243 p=0.000  AGRI 45.15 CAAT 2.70 FLOR 2.26 URBA 2.15 URBA 2.62
+IDEAL6                           media 1.393 mediana 0.349 pior  15.74 tempo 0.471 SIFT   nan%  dif -0.460 p=0.000  AGRI 4.14 CAAT 0.95 FLOR 0.42 URBA 0.42 URBA 0.97
+H2_SP>SIFT            precisao   media 2.000 mediana 0.908 pior  55.22 tempo 0.469 SIFT  34.5%  dif +0.146 p=0.002  AGRI 5.27 CAAT 1.45 FLOR 0.93 URBA 0.93 URBA 1.36
+H2_SP>SIFT            economico  media 2.230 mediana 0.958 pior  55.24 tempo 0.344 SIFT  18.9%  dif +0.377 p=0.000  AGRI 5.23 CAAT 1.80 FLOR 1.01 URBA 1.02 URBA 2.00
+CASCATA_INL_SP>SIFT   precisao   media 1.880 mediana 0.689 pior  56.42 tempo 0.883 SIFT  94.3%  dif +0.026 p=0.114  AGRI 5.48 CAAT 1.17 FLOR 0.60 URBA 0.65 URBA 1.43
+CASCATA_INL_SP>SIFT   economico  media 2.034 mediana 0.841 pior  56.42 tempo 0.712 SIFT  65.7%  dif +0.180 p=0.000  AGRI 5.45 CAAT 1.16 FLOR 0.62 URBA 1.03 URBA 1.83
+H2_AKAZE>SIFT         precisao   media 2.059 mediana 0.653 pior  56.42 tempo 0.810 SIFT  68.6%  dif +0.206 p=0.897  AGRI 6.56 CAAT 1.03 FLOR 0.64 URBA 0.65 URBA 1.32
+H2_AKAZE>SIFT         economico  media 3.619 mediana 0.831 pior  55.60 tempo 0.515 SIFT  30.0%  dif +1.765 p=0.004  AGRI 13.80 CAAT 1.15 FLOR 0.73 URBA 0.66 URBA 1.55
+CASCATA_INL_AKAZE>SIFTprecisao   media 1.966 mediana 0.795 pior  56.42 tempo 0.638 SIFT  45.6%  dif +0.112 p=0.016  AGRI 5.46 CAAT 1.14 FLOR 0.62 URBA 0.86 URBA 1.67
+CASCATA_INL_AKAZE>SIFTeconomico  media 2.036 mediana 0.803 pior  56.42 tempo 0.502 SIFT  29.5%  dif +0.182 p=0.015  AGRI 5.34 CAAT 1.22 FLOR 0.83 URBA 0.83 URBA 1.89

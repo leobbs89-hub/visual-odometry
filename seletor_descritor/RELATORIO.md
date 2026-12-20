@@ -4,8 +4,7 @@
 > ALIKED/DISK. (2) O teste pareado nas 56 sequências mostrou que o híbrido SuperPoint+SIFT **não** é
 > significativamente melhor que o SIFT (0,583 % contra 0,622 %, p = 0,35); onde o texto abaixo diz que
 > ele "melhora", leia-se "empata". O ganho do AKAZE+SIFT é de tempo (19 % menos, p = 0,18 no erro).
-> (3) Validação em três cenas novas em andamento: `scripts/rodar_cenas_novas.py` e
-> `scripts/avaliar_cenas_novas.py`. (4) A worktree fica em `~/MESTRADO_REPOS/CODIGOS/`, fora do OneDrive.
+> (3) Validação em três cenas novas concluída em 2026-12-20: seção 3.7. (4) A worktree fica em `~/MESTRADO_REPOS/CODIGOS/`, fora do OneDrive.
 
 Data: 2026-12-17. Branch `seletor-descritor` do repositório `visual-odometry`, worktree em
 `CODIGOS/visual-odometry-seletor/`. Nada foi alterado no pipeline oficial, nos resultados da
@@ -281,6 +280,30 @@ Híbridos com 8 descritores (GPU, 55 sequências):
   custa 0,78× o SIFT com 8% a mais de erro médio. Não supera o SP>SIFT em precisão.
 - Ressalva: ALIKED e DISK estão com parâmetros padrão, sem a OFAT que os outros receberam; um
   limiar de detecção ajustado pode melhorar os dois.
+
+### 3.7 Validação em três cenas novas (2026-12-20)
+Critérios fixados antes dos resultados (basta um): textura com AUC >= 0,65; híbrido com erro significativamente menor que o
+SIFT; ou híbrido sem diferença de erro e com >= 15 % menos tempo.
+
+**Primeira avaliação** (18 sequências reamostradas, parâmetros do URBANO): nenhum critério atendido.
+**Segunda avaliação** (87 sequências de gravações reais, parâmetros otimizados em cada rota, `--real`):
+
+| Política (ajuste nas 56 sequências) | Erro médio % | Mediana % | s/par | p contra o SIFT |
+|---|---|---|---|---|
+| SIFT | 2,647 | 0,805 | 0,742 | |
+| SuperPoint+SIFT, precisão | 2,542 | 0,824 | 0,767 | 0,035 |
+| SuperPoint+SIFT, econômico | 2,521 | 0,850 | 0,710 | 0,059 |
+| AKAZE+SIFT | 4,749 | 0,960 | 0,660 | 0,026 (pior) |
+| SuperPoint sozinho | 3,274 | 1,261 | 0,159 | 0,010 (pior) |
+| Escolha ideal | 2,019 | 0,562 | 0,472 | 0,026 |
+
+- Textura: AUC 0,51 a 0,54. Plano de voo 0,69 a 0,86; *inliers* 0,81 a 0,90.
+- O SuperPoint+SIFT atende por pouco ao segundo critério, mas o ganho não se sustenta: são 8 comparações sem correção
+  (Bonferroni: p = 0,28); a diferença mediana é zero; duas das cinco sementes dão p > 0,05; não há ganho nos sete Machs
+  (p = 0,50), só nas retas de altitude; e, com cinco cenas deixando uma fora, ele é **pior** que o SIFT (p = 0,002).
+- Conclusão: o resultado da dissertação (o híbrido empata com o SIFT) fica como está.
+- O recálculo usa a distância real no par 0 e o pipeline não (`first_step_gps_seed: false`). Daí as linhas
+  `REPLAY DIVERGE`, nas sequências mais curtas; todas as políticas recebem o mesmo tratamento.
 
 ## 4. Ameaças à validade
 - Só duas cenas de treino. O leave-one-route-out é o teste mais duro possível, mas é uma amostra
